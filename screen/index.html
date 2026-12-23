@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>자리 비움 화면</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="card">
+    <div id="qr"></div>
+    <p>이 화면,<br>내 노트북에도</p>
+  </aside>
+  <canvas id="face" role="img" aria-label="지나가는 사람을 바라보는 커피잔 눈"></canvas>
+  <main id="words">
+    <h1 id="message"></h1>
+    <p id="status"></p>
+    <p id="notice" hidden>카메라로 보고만 있어요. 녹화는 하지 않아요.</p>
+  </main>
+  <p id="hint" hidden>마우스를 움직이면 눈이 따라오고, 클릭하면 화를 내요</p>
+  <script src="qr.js"></script>
+  <script src="face.js"></script>
+  <script src="screen.js"></script>
+</body>
+</html>

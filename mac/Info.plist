@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key>
+  <string>local.cafe-mode</string>
+  <key>CFBundleName</key>
+  <string>카페 모드</string>
+  <key>CFBundleDisplayName</key>
+  <string>카페 모드</string>
+  <key>CFBundleExecutable</key>
+  <string>CafeMode</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleShortVersionString</key>
+  <string>0.1</string>
+  <key>CFBundleVersion</key>
+  <string>1</string>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>ko</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>14.0</string>
+  <key>LSUIElement</key>
+  <true/>
+  <key>NSCameraReactionEffectGesturesEnabledDefault</key>
+  <false/>
+  <key>NSCameraUsageDescription</key>
+  <string>자리를 비운 동안 지나가는 사람이 어디에 있는지 보고, 얼굴을 등록했다면 돌아온 주인을 알아봅니다. 영상은 저장하거나 보내지 않습니다.</string>
+</dict>
+</plist>

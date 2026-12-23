@@ -1,0 +1,116 @@
+/* 크기는 모두 --u에 맞춘다. 14인치 맥북(1512x982)에서 1px이다. */
+:root {
+  --u: 1px;
+  --espresso: #120c09;
+  --table: #2b1c13;
+  --cream: #f5ecdd;
+  --cream-dim: #b7a791;
+  --paper: #fffdf7;
+  --ink: #23150d;
+  --cobalt: #2f4f9e;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  background: radial-gradient(ellipse 62% 66% at 50% 41%, var(--table) 0%, #1c130d 52%, var(--espresso) 100%);
+  color: var(--cream);
+  font-family: -apple-system, "Apple SD Gothic Neo", "Segoe UI Variable Display", "Segoe UI", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#face { position: absolute; z-index: 2; }
+
+#words {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+#message {
+  font-size: calc(58 * var(--u) * var(--fit, 1));
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+#status {
+  margin-top: calc(8 * var(--u));
+  font-size: calc(27 * var(--u));
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--cream-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+#notice {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(9 * var(--u));
+  margin-top: calc(26 * var(--u));
+  font-size: calc(17 * var(--u));
+  color: var(--cream-dim);
+}
+
+#notice[hidden] { display: none; }
+
+#notice::before {
+  content: "";
+  width: calc(9 * var(--u));
+  height: calc(9 * var(--u));
+  border-radius: 50%;
+  background: #4fcf75;
+}
+
+/* 테이블 위를 미끄러져 다니는 종이 카드. 잔과 스푼 밑으로 지나간다. */
+#card {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: calc(204 * var(--u));
+  padding: calc(18 * var(--u)) calc(18 * var(--u)) calc(14 * var(--u));
+  background: var(--paper);
+  border-radius: calc(14 * var(--u));
+  box-shadow: inset 0 0 0 calc(3 * var(--u)) var(--paper), inset 0 0 0 calc(5 * var(--u)) var(--cobalt), 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(0, 0, 0, .55);
+  color: var(--ink);
+  text-align: center;
+  will-change: transform;
+}
+
+#card[hidden] { display: none; }
+
+#qr { padding: calc(6 * var(--u)); }
+
+#qr svg { display: block; width: 100%; }
+
+#card p {
+  margin-top: calc(6 * var(--u));
+  font-size: calc(16.5 * var(--u));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+#hint {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(26 * var(--u));
+  transform: translateX(-50%);
+  padding: 9px 16px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, .5);
+  font-size: 13px;
+  color: var(--cream-dim);
+  white-space: nowrap;
+}
+
+#hint[hidden] { display: none; }

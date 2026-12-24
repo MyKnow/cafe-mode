@@ -26,7 +26,7 @@ The app never connects to the internet, and camera images are never saved. It is
 
 ## Install
 
-Requires macOS 14.5 or later and Xcode 16 or later. Tested only on one M5 Pro MacBook Pro with macOS 27.3 and Xcode 27.3.
+Requires macOS 14.5 or later and Xcode 16 or later. This is an early version. So far it has been used on only one real Mac, an M5 Pro MacBook Pro with macOS 27.3. On macOS 15 and 26 it was tested only on virtual Macs, which have no camera, fans or battery, and it has not been tried on macOS 14 yet. More details are in [docs/details.md](docs/details.md), in Korean.
 
 ```bash
 git clone https://github.com/MyKnow/cafe-mode.git

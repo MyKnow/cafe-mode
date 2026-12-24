@@ -150,7 +150,7 @@
 
     constructor(canvas) {
       this.canvas = canvas;
-      // WebKit은 그래픽 장치로 그리면 둥근 선 끝을 각지게 자른다. 이렇게 열면 CPU로 그려서 제대로 나온다.
+      // WebKit은 그래픽 장치로 그리면 둥근 선 끝을 각지게 자른다. 이렇게 열면 CPU로 그려서 제대로 나온다(macOS 15부터).
       this.g = canvas.getContext('2d', { willReadFrequently: true });
       this.wear();
     }

@@ -19,7 +19,7 @@
 (function () {
   'use strict';
 
-  const { both, path, oval, rect, fill, stroke, spot, line } = Brush;
+  const { both, path, rect, fill, stroke, spot, line } = Brush;
   const INK = '#3a2117', BOTTOM = 1.12;   // 먹색, 몸이 닿는 바닥의 높이
   const PLAIN = {
     wide: 1.2, eyes: 0, size: 1, gap: 0.37, mouthAt: 0.24, travel: [0.5, 0.24], left: 0, aside: 0,
@@ -51,12 +51,22 @@
   }
 
   // 눈꺼풀 아래만 남긴다. 코 쪽이 내려오면 화난 눈이 된다.
+  // 다 뜬 눈까지 자르면 맨 윗줄이 흐려지고, 눈꺼풀이 보일 만큼 남았을 때 그만두면 눈이 튄다.
   function lids(g, face, ry, nose, reach = 1) {
-    if (face.lid < 0.01 && Math.abs(face.tilt) < 0.01) return;
+    if (face.lid < 0.001 && Math.abs(face.tilt) < 0.001) return;
     const lid = -ry + face.lid * 2 * ry, turn = face.tilt * nose * reach;
     path(g, [-reach, lid - turn], [reach, lid + turn], [reach, reach * 2], [-reach, reach * 2]);
     g.closePath();
     g.clip();
+  }
+
+  // 눈꺼풀 아래로 보이는 둥근 눈의 테두리. 둥근 선은 눈꺼풀과 만나는 두 곳 사이만 긋고, 눈꺼풀의 곧은 선으로 닫는다.
+  // lids로 가리면 눈 밖으로 번진 선과 빛까지 잘려서, 눈을 다 뜨는 순간 잘렸던 것이 한꺼번에 나타난다.
+  function underLid(g, face, rx, ry, nose) {
+    const lean = Math.atan(face.tilt * nose * rx / ry), from = Math.asin(Math.max(-1, (face.lid * 2 - 1) * Math.cos(lean)));
+    g.beginPath();
+    g.ellipse(0, 0, rx, ry, 0, lean + from, lean + Math.PI - from);
+    g.closePath();
   }
 
   function eye(g, face, open, nose, c) {
@@ -70,13 +80,16 @@
     if (c.shape === 'lash') {
       for (const [x, y] of [[0.14, -0.2], [0.24, -0.1]]) line(g, ink, 0.05, [-nose * (rx * 0.7), -ry * 0.55], [-nose * (rx + x), -ry + y + 0.1]);
     }
+    const outline = () => underLid(g, face, rx, ry, nose);
+    if (c.shape === 'ring') return stroke(g, ink, 0.075 * c.pen, outline);
     g.save();
-    lids(g, face, ry, nose);
-    const outline = () => (c.shape === 'square' ? rect(g, -rx, -ry, rx * 2, ry * 2, Math.min(rx, ry) * 0.35) : oval(g, 0, 0, rx, ry));
-    if (c.shape === 'ring') stroke(g, ink, 0.075 * c.pen, outline);
-    else {
-      fill(g, ink, outline);
-      if (c.glint) spot(g, c.glint, -rx * 0.3, -ry * 0.4 + face.lid * ry * 0.7, rx * 0.34, Math.min(rx, ry) * 0.34);
+    if (c.shape === 'square') {
+      lids(g, face, ry, nose);
+      fill(g, ink, () => rect(g, -rx, -ry, rx * 2, ry * 2, Math.min(rx, ry) * 0.35));
+    } else fill(g, ink, outline);
+    if (c.glint) {
+      g.clip();
+      spot(g, c.glint, -rx * 0.3, -ry * 0.4 + face.lid * ry * 0.7, rx * 0.34, Math.min(rx, ry) * 0.34);
     }
     g.restore();
   }

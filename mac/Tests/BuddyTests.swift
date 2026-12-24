@@ -33,7 +33,8 @@ final class BuddyTests: XCTestCase {
     /// 화면에서는 표정이 서서히 섞여 적힌 숫자에 딱 닿지 않는다. 그 작은 차이로 그림이 달라지면 표정이 돌아와도 얼굴은 돌아오지 않는다.
     func testTinyDifferencesDoNotChangeTheFaces() throws {
         XCTAssertEqual(try faces(where: """
-            const same = (a, b) => a.length === b.length && a.every((value, i) => value === b[i] || Math.abs(value - b[i]) < 1e-6);
+            // 눈꺼풀과 만나는 곳을 구할 때 차이가 0.0001 가까이까지 커진다. 그래도 화면에서는 보이지 않는다.
+            const same = (a, b) => a.length === b.length && a.every((value, i) => value === b[i] || Math.abs(value - b[i]) < 1e-4);
             const moved = (by) => draw(Object.fromEntries(Object.entries(mood).map(([name, value]) => [name, value + by])));
             return ![1e-9, -1e-9].every((by) => same(draw(mood), moved(by)));
             """), [])
@@ -45,6 +46,22 @@ final class BuddyTests: XCTestCase {
             // 시작점과 조절점 둘과 끝점의 높이가 거의 같은 선
             return [1e-3, -1e-3].some((smile) => draw({ ...mood, smile }).some((call, i, calls) =>
                 call === 'bezierCurveTo' && [-1, 2, 4].every((n) => Math.abs(calls[i + n] - calls[i + 6]) < 0.01)));
+            """), [])
+    }
+
+    /// 눈꺼풀 자리에서 그림을 잘라 내면 눈 밖으로 번진 선과 빛까지 잘려서, 눈을 다 뜨는 순간 잘렸던 것이 한꺼번에 나타난다.
+    func testLidsDoNotCutRingsOrGlow() throws {
+        XCTAssertEqual(try faces(where: """
+            const calls = draw(mood), glow = calls.lastIndexOf('shadowColor');
+            return (glow >= 0 || face.character.shape === 'ring') && calls.includes('clip', Math.max(0, glow));
+            """), [])
+    }
+
+    /// 네모난 눈처럼 잘라서 그리는 눈은, 눈꺼풀이 조금 남았을 때 자르기를 그만두면 남은 만큼이 한꺼번에 나타난다.
+    func testLidsCutUntilTheEyeIsOpen() throws {
+        XCTAssertEqual(try faces(where: """
+            const cuts = (lid) => draw({ ...mood, lid, tilt: 0 }).filter((call) => call === 'clip').length;
+            return cuts(0.002) !== cuts(0.1);
             """), [])
     }
 

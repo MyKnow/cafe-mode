@@ -16,6 +16,7 @@
 <body>
   <nav></nav>
   <main></main>
+  <script src="brush.js"></script>
   <script src="face.js"></script>
   <script src="faces/dot.js"></script>
   <script src="faces/cafe.js"></script>
@@ -31,7 +32,7 @@
     // 캐릭터를 고치거나 새로 그릴 때 한눈에 보는 쪽. 마우스를 따라보고, 단추로 표정을 바꾼다. 앱에서는 열지 않는다.
     const moods = { calm: '평소', alert: '누가 지나감', squint: '바로 앞', angry: '건드림', sleepy: '졸림', happy: '주인' };
     let mood = 'calm', mouse = { x: innerWidth / 2, y: innerHeight / 2 };
-    const faces = CupFace.families.flatMap((family) => {
+    const faces = Face.families.flatMap((family) => {
       const section = document.createElement('section'), title = document.createElement('h2');
       title.textContent = family.title;
       section.style.background = family.paper;
@@ -41,7 +42,7 @@
         const box = document.createElement('div'), canvas = document.createElement('canvas');
         box.append(canvas, item.title);
         section.append(box);
-        const face = new CupFace(canvas);
+        const face = new Face(canvas);
         face.wear(item.id);
         face.resize(32, devicePixelRatio);
         return face;
@@ -58,10 +59,10 @@
       for (const [id, button] of buttons) button.setAttribute('aria-pressed', id === mood);
       for (const face of faces) {
         const r = face.canvas.getBoundingClientRect();
-        let x = (mouse.x - r.x - r.width / 2) / 300, y = (mouse.y - r.y - r.height / 2) / 300;
+        const x = (mouse.x - r.x - r.width / 2) / 300, y = (mouse.y - r.y - r.height / 2) / 300;
         const far = Math.max(1, Math.hypot(x, y));
         const look = { x: x / far, y: y / far };
-        face.draw(CupFace.moods[mood], 1, [look, look]);
+        face.draw(Face.moods[mood], 1, [look, look]);
       }
     }
     addEventListener('mousemove', (e) => { mouse = { x: e.clientX, y: e.clientY }; draw(); });

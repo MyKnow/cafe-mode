@@ -67,7 +67,7 @@
 - 서버가 없고, 카메라 영상을 저장하거나 보내지 않습니다. 사람의 위치만 찾고 바로 버립니다. 얼굴을 등록했다면 가까이 온 얼굴을 등록한 얼굴과 비교하고 역시 바로 버립니다.
 - 등록한 얼굴은 사진이 아니라 특징을 나타내는 숫자로, 이 맥의 `~/Library/Application Support/local.cafe-mode/owner-face.json`에만 둡니다. 다른 사용자는 읽을 수 없고 백업에서도 뺍니다. 설정의 얼굴 옆 **지우기…**를 누르면 지워집니다.
 - 얼굴로 열릴 때 걸린 시간과 점수를 맥의 시스템 기록에 한 줄 남깁니다. 사진이나 얼굴 특징은 들어가지 않습니다. `log show --last 1h --predicate 'subsystem == "local.cafe-mode"'`로 볼 수 있습니다.
-- 맥 암호를 앱이 받지 않습니다. 암호는 맥의 잠금 화면에서만 입력합니다.
+- 맥 암호를 앱이 받지 않습니다. 암호는 맥의 잠금 화면이나 macOS가 띄우는 암호 창에서만 입력합니다.
 
 ## 한계
 
@@ -90,5 +90,29 @@
 
 ## 폴더
 
-- `screen/`: 맥과 윈도우가 같이 쓸 화면입니다. 눈·입·움직임을 그리는 법은 `face.js`에, 캐릭터는 `faces/`에 디자인별로 있고, `gallery.html`에서 모아 볼 수 있습니다. 캐릭터를 고치면 점검용 앱의 `--selfcheck buddies`로 설정에 쓰는 목록과 그림(`characters/`)을 다시 만드세요. QR 주소는 `screen.js`의 `DEFAULT_LINK`에 있습니다.
-- `mac/`: 맥 앱입니다. 만든 사람과 후원 주소는 `Links.swift`에 있습니다. 규칙 시험은 `swift test --package-path mac`으로 돌립니다.
+`screen/`은 맥과 윈도우가 같이 쓸 자리 비움 화면입니다.
+
+- `screen.js`: 화면을 움직입니다. 앱이 부르는 함수와 QR 주소(`LINK`)가 여기 있습니다.
+- `face.js`: 생김새를 받아 눈, 입, 볼을 그립니다. 생김새에 적을 수 있는 값은 이 파일 맨 위에 있습니다.
+- `faces/`: 디자인마다 파일이 하나씩 있고, `gallery.html`을 열면 한눈에 볼 수 있습니다. 새 파일을 만들면 `index.html`과 `gallery.html`에도 적어야 나옵니다.
+- `brush.js`, `card.js`, `qr.js`: 그리기 도구, 떠다니는 카드, QR 코드입니다.
+- `characters/`: 설정 창에 쓰는 목록과 작은 그림입니다. 직접 고치지 않고, 캐릭터를 바꾼 뒤 아래처럼 다시 만듭니다.
+
+`mac/Sources/`는 맥 앱입니다.
+
+- `App/`: 메뉴 막대, 패널, 설정, 안내처럼 사용자가 여는 창입니다. 만든 사람과 후원 주소는 `Links.swift`에 있습니다.
+- `Away/`: 화면을 덮고, 주인을 확인하고, 잠급니다.
+- `Face/`: 카메라로 사람을 찾고 얼굴을 비교합니다.
+- `Fan/`, `Speaker/`, `Cafe/`: 팬 소음 알림, 이어폰 끊김 방지, 카페 영수증입니다.
+- `Shared/`: 알림 창, 색, 저장하는 값처럼 여러 곳에서 쓰는 것입니다.
+- `Check/`: 개발용 빌드에만 들어가는 점검입니다. 쓰는 법은 `SelfCheck.swift` 맨 위에 있습니다.
+
+시험은 `swift test --package-path mac`으로 돌립니다. 저장해 둔 설정을 못 읽게 되거나, 캐릭터를 더하거나 이름을 바꾸고 목록을 다시 만들지 않았을 때도 알려 줍니다. 캐릭터의 모양이나 색만 바꾼 것은 알아채지 못합니다.
+
+캐릭터의 목록과 그림은 점검용 앱이 만듭니다.
+
+```bash
+./mac/build.sh /tmp debug
+open -n -W /tmp/CafeMode.app --args --selfcheck buddies /tmp/cafe-check
+rsync -rc --delete /tmp/cafe-check/characters/ screen/characters/
+```

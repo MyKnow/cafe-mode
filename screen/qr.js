@@ -1,6 +1,6 @@
 // QR 코드 생성기. 바이트 모드, 오류 복구 수준 M, 버전 1~6(최대 106바이트)만 다룬다.
 // 외부 라이브러리 없이 맥과 윈도우에서 같이 쓰려고 직접 만들었다.
-(function (global) {
+(function () {
   'use strict';
 
   const SPEC = {
@@ -189,5 +189,5 @@
     return `<svg viewBox="0 0 ${m.length} ${m.length}" shape-rendering="crispEdges" role="img" aria-label="QR 코드"><path fill="${color}" d="${d}"/></svg>`;
   }
 
-  global.CafeQR = { encode, svg };
-})(typeof window === 'undefined' ? globalThis : window);
+  window.CafeQR = { svg };
+})();

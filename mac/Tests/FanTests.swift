@@ -47,8 +47,8 @@ final class FanTests: XCTestCase {
         let busy = BusyProgram.busiest(in: list, user: 501, except: 777)
         XCTAssertEqual(busy?.name, "Google Chrome")
         XCTAssertEqual(busy?.cpu, 75.5)
-        XCTAssertEqual(busy.map { Set($0.mine.keys) }, [501, 502])
+        XCTAssertEqual(busy?.mine, [501, 502])
         XCTAssertNil(BusyProgram.busiest(in: list, user: 501, except: 777, atLeast: 80))
-        XCTAssertEqual(BusyProgram.busiest(in: "178 88 90.0 /x/WindowServer", user: 501, except: 1)?.mine, [:])
+        XCTAssertEqual(BusyProgram.busiest(in: "178 88 90.0 /x/WindowServer", user: 501, except: 1)?.mine, [])
     }
 }

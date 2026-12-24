@@ -2,14 +2,13 @@
 (function () {
   'use strict';
 
-  const { family } = CupFace.tools;
   const make = (title, more) => ({
     title, flat: true, size: 1.7, gap: 0.78, eyes: -0.35, mouthAt: 0.36, travel: [0.8, 0.5],
     ink: '#fff', blush: null, tongue: null, glint: null, tall: 0.18, thin: 0.18, ...more,
   });
 
-  family('dot', '점 얼굴', '#000', {
-    dot: make('점', {}),
+  Face.family('dot', '점 얼굴', '#000', {
+    dot: make('점'),
     wide: make('멍한 점', { gap: 1.2, tall: 0.13, thin: 0.13, mouthAt: 0.14, grin: 0.8 }),
     bean: make('콩눈', { tall: 0.34, thin: 0.17, gap: 0.62 }),
     cat: make('고양이 입', { lips: 'cat', mouthAt: 0.2, tall: 0.16, thin: 0.16 }),

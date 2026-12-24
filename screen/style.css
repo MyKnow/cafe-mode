@@ -80,6 +80,8 @@ body {
   box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(0, 0, 0, .55);
   color: var(--ink);
   text-align: center;
+  /* 스크립트가 자리를 정하기 전에는 화면 밖에 둔다. */
+  transform: translateX(-200%);
   will-change: transform;
 }
 

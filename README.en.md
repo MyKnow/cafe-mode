@@ -11,6 +11,13 @@ A menu bar app for people who work from cafes. The app itself is in Korean for n
 - **Earphone guard:** keeps the built-in speakers muted while you wear earphones, so nothing blares out if they disconnect.
 - **Cafe receipt:** a drink timer, plus what your electricity actually cost the cafe.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/panel-dark.png">
+  <img src="docs/panel-light.png" alt="Left: the menu bar panel. Right: alerts for loud fans, dropped AirPods and a two-hour-old drink">
+</picture>
+
+The menu bar panel, and the alerts for loud fans, dropped AirPods and a two-hour-old drink. The numbers and app names are made up for the picture.
+
 The app never connects to the internet, and camera images are never saved. It is a cover, not a lock: a photo of you or a close look-alike may open it.
 
 ## Install

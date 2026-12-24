@@ -30,17 +30,50 @@ final class BuddyTests: XCTestCase {
         XCTAssertEqual(try designs("index.html").sorted(), files.map { "faces/\($0)" }.sorted(), "index.html에 적지 않은 디자인이 있다")
     }
 
+    /// 화면에서는 표정이 서서히 섞여 적힌 숫자에 딱 닿지 않는다. 그 작은 차이로 그림이 달라지면 표정이 돌아와도 얼굴은 돌아오지 않는다.
+    func testTinyDifferencesDoNotChangeTheFaces() throws {
+        XCTAssertEqual(try faces(where: """
+            const same = (a, b) => a.length === b.length && a.every((value, i) => value === b[i] || Math.abs(value - b[i]) < 1e-6);
+            const moved = (by) => draw(Object.fromEntries(Object.entries(mood).map(([name, value]) => [name, value + by])));
+            return ![1e-9, -1e-9].every((by) => same(draw(mood), moved(by)));
+            """), [])
+    }
+
+    /// 얼굴마다 여섯 표정으로 check를 돌려서 참이 나온 것. draw는 그리는 대신 무엇을 그리라고 했는지를 차례로 돌려준다.
+    private func faces(where check: String) throws -> [String] {
+        try XCTUnwrap(page().evaluateScript("""
+            let calls;
+            const pen = new Proxy({}, {
+                get: (_, name) => (...values) => { calls.push(name, ...values.flat()); },
+                set: (_, name, value) => calls.push(name, value),
+            });
+            const face = new Face({ style: {}, getContext: () => pen }), look = { x: 0.3, y: 0.1 };
+            face.resize(100, 1);
+            const draw = (mood) => { calls = []; face.drawn = null; face.draw(mood, 1, [look, look]); return calls; };
+            const check = (mood) => { \(check) };
+            Face.families.flatMap((family) => family.items).flatMap(({ id }) => {
+                face.wear(id);
+                return Object.entries(Face.moods).filter(([, mood]) => check(mood)).map(([name]) => `${id} ${name}`);
+            })
+            """)?.toArray() as? [String])
+    }
+
     /// 화면 쪽 코드를 그대로 돌려서 얻은 목록
     private func drawn() throws -> [Buddy.Family] {
+        let list = try XCTUnwrap(page().evaluateScript("JSON.stringify(Face.families)")?.toString())
+        return try JSONDecoder().decode([Buddy.Family].self, from: Data(list.utf8))
+    }
+
+    /// 화면 쪽 코드를 읽어 들인 곳
+    private func page() throws -> JSContext {
         let page = try XCTUnwrap(JSContext())
         page.exceptionHandler = { XCTFail("화면 쪽 코드가 멈췄다: \($1?.toString() ?? "")") }
         page.evaluateScript("var window = this")
-        // screen.js는 그릴 화면이 있어야 돌고, 목록에는 필요 없다.
+        // screen.js는 진짜 화면이 있어야 돌아서 뺀다.
         for name in try scripts(in: "index.html") where name != "screen.js" {
             page.evaluateScript(try String(contentsOf: screen.appending(path: name), encoding: .utf8))
         }
-        let list = try XCTUnwrap(page.evaluateScript("JSON.stringify(Face.families)")?.toString())
-        return try JSONDecoder().decode([Buddy.Family].self, from: Data(list.utf8))
+        return page
     }
 
     /// 페이지가 부르는 파일들. faces 폴더의 것은 적힌 차례가 곧 디자인의 차례이다.

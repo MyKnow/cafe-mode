@@ -30,6 +30,7 @@
   // eye: 눈 크기, open: 뜬 정도, lid·tilt: 눈꺼풀이 내려온 정도와 기울기, curve: 감은 눈이 휘는 방향
   // mouth: 입 너비, smile: 입꼬리, gape·round: 벌린 정도와 둥근 정도
   // blush: 볼 색의 진하기, steam: 김의 높이, stretch: 몸이 늘어나는 정도
+  // 화면에서는 값이 서서히 섞여 여기 적은 숫자에 딱 닿지 않는다. 모양을 가르는 경계는 이 숫자들과 떨어뜨려 둔다.
   const CALM = { eye: 1, open: 1, lid: 0, tilt: 0, curve: 0.1, mouth: 0.13, smile: 0.09, gape: 0, round: 0, blush: 0.75, steam: 1, stretch: 0 };
   const MOODS = {
     calm: CALM,
@@ -81,15 +82,15 @@
   }
 
   function catLips(g, face, width) {
-    const deep = (face.smile < 0 ? face.smile : 0.1) * 1.33;
+    const deep = (face.smile < -0.02 ? face.smile : 0.1) * 1.33;
     path(g, [-width * 1.3, 0], [-width * 1.2, deep, -width * 0.1, deep, 0, 0], [width * 0.1, deep, width * 1.2, deep, width * 1.3, 0]);
     if (face.gape > 0.1) { g.moveTo(-width * 0.5, 0.08); g.bezierCurveTo(-width * 0.5, 0.3, width * 0.5, 0.3, width * 0.5, 0.08); }
   }
 
   function mouth(g, face, c) {
     if (c.lips === 'none') return;
-    const width = face.mouth * c.grin, pen = 0.075 * c.pen, isOpen = face.gape > 0.02;
-    if (c.lips === 'cat' && !face.round) return stroke(g, c.ink, pen, () => catLips(g, face, width));
+    const width = face.mouth * c.grin, pen = 0.075 * c.pen, isOpen = face.gape > 0.02, isRound = face.round > 0.5;
+    if (c.lips === 'cat' && !isRound) return stroke(g, c.ink, pen, () => catLips(g, face, width));
 
     const high = (face.smile - face.gape * face.round) * 1.33, low = (face.smile + face.gape) * 1.33;
     const lips = () => {
@@ -106,8 +107,8 @@
       }
     }
     stroke(g, c.ink, pen, lips);
-    if (c.lips === 'teeth' && !face.round && face.smile > 0) {
-      fill(g, isOpen ? c.teeth : c.ink, () => {
+    if (c.lips === 'teeth' && !isRound && face.smile > -0.02) {
+      fill(g, face.gape > 0.1 ? c.teeth : c.ink, () => {
         g.beginPath();
         for (const x of [-0.085, 0.01]) g.roundRect(x, high * 0.6, 0.075, 0.1, 0.02);
       });

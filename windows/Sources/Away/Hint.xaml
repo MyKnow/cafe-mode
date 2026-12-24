@@ -1,0 +1,7 @@
+<my:Floating x:Class="CafeMode.Hint" Title="자리 비우기" Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}" IsHitTestVisible="False" FontSize="14"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:my="clr-namespace:CafeMode">
+  <StackPanel Orientation="Horizontal" Margin="12,10,18,10">
+    <Label Content="&#xE890;" Style="{StaticResource Badge}" Width="28" Height="28" FontSize="14" />
+    <TextBlock x:Name="Words" VerticalAlignment="Center" Margin="10,0,0,0" AutomationProperties.LiveSetting="Polite" />
+  </StackPanel>
+</my:Floating>

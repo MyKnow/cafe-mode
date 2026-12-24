@@ -1,15 +1,15 @@
 # Cafe Mode ☕️
 
-**Leave your seat, and your MacBook starts staring at passers-by.**
+**Leave your seat, and your laptop starts staring at passers-by.**
 
 ![Two white dot eyes on a black screen following a passer-by](docs/away.gif)
 
-A menu bar app for people who work from cafes. The app itself is in Korean for now.
+A small app for people who work from cafes, for Mac and Windows. The app itself is in Korean for now.
 
-- **Away screen:** covers the display when you leave and opens with your face when you return. The face on it follows whoever walks past.
-- **Fan alert:** tells you when the fans get loud, which you cannot hear with noise cancelling on, and can slow down the program behind it.
+- **Away screen:** press **자리 비우기** (Away) in the panel when you get up. It covers the display and opens with your face when you return. The face on it follows whoever walks past.
 - **Earphone guard:** keeps the built-in speakers muted while you wear earphones, so nothing blares out if they disconnect.
-- **Cafe receipt:** a drink timer, plus what your electricity actually cost the cafe.
+- **Cafe receipt:** a drink timer, plus roughly what your electricity cost the cafe.
+- **Fan alert (Mac only):** tells you when the fans get loud, which you cannot hear with noise cancelling on, and can slow down the program behind it.
 
 <img src="docs/faces.png" alt="One hundred faces in ten styles: dots, cafe friends, eyes only, shapes, animals, neon signs, chalk doodles, pixels, text faces and gadgets">
 
@@ -20,13 +20,17 @@ Pick from **100 faces** in ten styles, or let it surprise you every time.
   <img src="docs/panel-light.png" alt="Left: the menu bar panel. Right: alerts for loud fans, dropped AirPods and a two-hour-old drink">
 </picture>
 
-The menu bar panel, and the alerts for loud fans, dropped AirPods and a two-hour-old drink. The numbers and app names are made up for the picture.
+The Mac app: its menu bar panel, and the alerts for loud fans, dropped AirPods and a two-hour-old drink. The numbers and app names are made up for the picture.
 
-The app never connects to the internet, and camera images are never saved. It is a cover, not a lock: a photo of you or a close look-alike may open it.
+The app never connects to the internet, and camera images are never saved. On Windows, the Edge component that draws the screen may contact Microsoft on its own, but it never receives camera images or faces. If you enroll your face, it stays on this laptop, as numbers rather than a photo. The app is a cover, not a lock: a photo of you or a close look-alike may open it, so lock the laptop if it holds anything important.
 
 ## Install
 
-Requires macOS 14.5 or later and Xcode 16 or later. This is an early version. So far it has been used on only one real Mac, an M5 Pro MacBook Pro with macOS 27.3. On macOS 15 and 26 it was tested only on virtual Macs, which have no camera, fans or battery, and it has not been tried on macOS 14 yet. More details are in [docs/details.md](docs/details.md), in Korean.
+This is an early version, so you build it yourself. On first launch a guide opens and a coffee cup icon appears. Click it for the panel. If you cannot see the icon, open the app again.
+
+### Mac
+
+Requires macOS 14.5 or later and Xcode 16 or later. The icon is in the menu bar.
 
 ```bash
 git clone https://github.com/MyKnow/cafe-mode.git
@@ -35,10 +39,30 @@ cd cafe-mode
 open CafeMode.app
 ```
 
-On first launch a guide opens and a coffee cup icon appears in the menu bar. Click it for the panel. If the notch hides it, open the app again.
+So far it has been used on only one real Mac, an M5 Pro MacBook Pro with macOS 27.3. On macOS 15 and 26 it was tested only on virtual Macs, which have no camera, fans or battery, and it has not been tried on macOS 14 yet.
+
+### Windows
+
+Requires Windows 11, Git and the .NET 10 SDK (`winget install Microsoft.DotNet.SDK.10`, then open a new terminal). The icon is at the right end of the taskbar, maybe behind the ^ button.
+
+```powershell
+git clone https://github.com/MyKnow/cafe-mode.git
+cd cafe-mode
+dotnet publish windows/Sources -c Release -o CafeMode
+.\CafeMode\CafeMode.exe
+```
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/windows-dark.png">
+  <img src="docs/windows-light.png" alt="Left: the taskbar panel on Windows. Right: alerts for dropped AirPods and a two-hour-old drink">
+</picture>
+
+**It has not been used on a real Windows laptop yet**, only on virtual machines with a fake camera and fake earphones. Please open an issue if something looks wrong.
+
+More details are in [docs/details.md](docs/details.md), in Korean.
 
 ## Buy me a coffee
 
 If it saved you from one awkward moment, [buy me a coffee](https://github.com/sponsors/MyKnow). A star helps too.
 
-Made by [MyKnow](https://github.com/MyKnow). [MIT License](LICENSE)
+Made by [MyKnow](https://github.com/MyKnow). [MIT License](LICENSE). The face models in the Windows version were published by OpenCV and have their own licenses in [windows/Models](windows/Models).

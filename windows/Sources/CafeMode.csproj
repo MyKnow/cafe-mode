@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.22000.0</SupportedOSPlatformVersion>
+    <Version>0.1.0</Version>
+    <Product>카페 모드</Product>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>App/face.ico</ApplicationIcon>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SatelliteResourceLanguages>ko</SatelliteResourceLanguages>
+    <!-- .NET 10 대신 더 새로운 것만 깔려 있어도 켜지게 한다. -->
+    <RollForward>Major</RollForward>
+    <!-- 맥에서도 컴파일은 해 볼 수 있게 한다. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+  <!-- -p:Check=true를 붙이면 점검하는 코드(Check 폴더)를 넣는다. -->
+  <PropertyGroup Condition="'$(Check)' == 'true'">
+    <DefineConstants>$(DefineConstants);CHECK</DefineConstants>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
+    <Using Include="System.IO" />
+    <Using Remove="System.Drawing" />
+    <Using Remove="System.Windows.Forms" />
+    <Content Include="../../screen/**" Exclude="../../screen/gallery.html" LinkBase="screen" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../Models/*" LinkBase="models" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Remove="Check/**" Condition="'$(Check)' != 'true'" />
+    <EmbeddedResource Include="../../mac/Tests/drawn-face.png" LogicalName="drawn-face.png" Condition="'$(Check)' == 'true'" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,62 @@
+# 윈도우 앱을 만들고 시험한 다음, 가상 컴퓨터에서 진짜로 켜서 자체 점검을 돌린다.
+name: 윈도우 앱
+
+on:
+  push:
+    branches: [main]
+    paths: [windows/**, screen/**, mac/Tests/drawn-face.png, .github/workflows/windows.yml]
+  pull_request:
+    paths: [windows/**, screen/**, mac/Tests/drawn-face.png, .github/workflows/windows.yml]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  check:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: 시험
+        working-directory: windows
+        run: dotnet test Tests -c Release --nologo
+      # 쓰는 사람이 만드는 앱에는 점검하는 코드가 없다. 그것도 만들어지고 켜지는지 본다.
+      - name: README대로 만들어 켜기
+        run: |
+          dotnet publish windows/Sources -c Release -o CafeMode
+          $app = Start-Process CafeMode/CafeMode.exe -PassThru
+          if ($app.WaitForExit(5000)) { exit 1 }
+          $app.Kill()
+      - name: 켜 보기
+        run: windows/check.ps1 'facts windows enroll trial full face broken plain' $env:RUNNER_TEMP/check
+      - name: 노트북처럼 화면을 키우고 어둡게 바꿔서 한 번 더 보기
+        if: always()
+        run: windows/check.ps1 'windows enroll trial' $env:RUNNER_TEMP/check/dark -Dark -Scale 2
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.os }}
+          path: ${{ runner.temp }}/check
+          retention-days: 1
+
+  # 진짜로 잠그고 나면 다시 열 수 없어서 하나씩 따로 돌린다. windows-11-arm은 잠가도 1초 만에 저절로 열려서 쓰지 않는다.
+  lock:
+    name: 잠그기 (${{ matrix.kind }})
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [lock, stuck, error, buried]
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: windows/check.ps1 ${{ matrix.kind }} $env:RUNNER_TEMP/check

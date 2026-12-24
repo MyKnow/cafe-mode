@@ -1,0 +1,91 @@
+# GitHub의 컴퓨터에 없는 카메라, 소리 장치, 두 번째 모니터를 가짜로 깔아 놓고 윈도우 앱을 점검한다.
+# 남이 만든 가짜 기계를 내려받아 쓰므로 저절로 돌리지 않는다. 카메라, 이어폰, 모니터 코드를 고치면 Actions 탭에서 직접 돌린다.
+name: 윈도우 앱, 가짜 기계로
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  check:
+    name: ${{ matrix.part }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [camera, speaker, monitors, toast]
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      # 구글이 시험에 쓰는 가짜 카메라. 사진 대신 우리가 그린 얼굴을 보여 주게 한다.
+      - uses: actions/checkout@v7
+        if: matrix.part == 'camera'
+        with:
+          repository: google/flutter-mediapipe
+          ref: d05081bcb251583e36106c863dc1038e888b7328
+          path: vcam
+          sparse-checkout: gallery/tool/windows/vcam
+          persist-credentials: false
+      - name: 가짜 카메라
+        if: matrix.part == 'camera'
+        run: |
+          Install-WindowsFeature Server-Media-Foundation | Format-List Success, RestartNeeded
+          $store = 'SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\webcam'
+          foreach ($key in "HKLM\$store", "HKCU\$store", "HKCU\$store\NonPackaged") { reg add $key /v Value /t REG_SZ /d Allow /f }
+          foreach ($service in 'camsvc', 'FrameServer', 'FrameServerMonitor') { Restart-Service $service -Force -ErrorAction SilentlyContinue }
+          $photo = New-Item -ItemType Directory vcam/packages/mediapipe-task-vision/test/fixtures/face_detection
+          Copy-Item mac/Tests/drawn-face.png "$photo/landmark-ex1.jpg"
+          vcam/gallery/tool/windows/vcam/build.ps1 -Out C:\vcam
+          icacls C:\vcam /grant '*S-1-1-0:(OI)(CI)RX'
+          (Start-Process regsvr32 '/s', 'C:\vcam\mediapipe_vcam.dll' -Wait -PassThru).ExitCode
+
+      - name: 가짜 소리 장치
+        if: matrix.part == 'speaker'
+        uses: LABSN/sound-ci-helpers@19599c3a177e6420c061a473b5aa63d1bc73c925
+
+      - name: 두 번째 모니터
+        if: matrix.part == 'monitors'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          function Fetch($repo, $tag, $file, $hash, $to) {
+            gh release download $tag --repo $repo -p $file -D $to
+            if ($LASTEXITCODE -or (Get-FileHash "$to\$file").Hash -ne $hash) { throw "$file 이 바뀌었다" }
+            Expand-Archive "$to\$file" $to
+          }
+          Set-Location $env:RUNNER_TEMP
+          Fetch VirtualDrivers/Virtual-Display-Driver 26.12.3 VirtualDisplayDriver-x64.Driver.Only.zip 9238068c6288e05445381e7bfb111d71e1a554d44f5f9293d5156d181c83c066 vdd
+          Fetch nefarius/nefcon v1.21.1 nefcon_v1.21.1.zip 28292f4b1417484db6ad23c47ffc18ea99d3de3bdb3bbbe60c8ed11703a3780a nefcon
+          New-Item -ItemType Directory C:\VirtualDisplayDriver | Out-Null
+          Copy-Item vdd\vdd_settings.xml C:\VirtualDisplayDriver
+          $store = [Security.Cryptography.X509Certificates.X509Store]::new('TrustedPublisher', 'LocalMachine')
+          $store.Open('ReadWrite'); $store.Add((Get-AuthenticodeSignature vdd\MttVDD.cat).SignerCertificate); $store.Close()
+          & nefcon\x64\nefconc.exe --create-device-node --hardware-id Root\MttVDD --class-name Display --class-guid 4D36E968-E325-11CE-BFC1-08002BE10318
+          pnputil /add-driver vdd\MttVDD.inf /install
+          Start-Sleep 5
+          Get-PnpDevice -Class Display | Format-Table Status, FriendlyName, InstanceId -AutoSize
+          exit 0
+
+      - name: 켜 보기
+        run: |
+          # 앞 단계에서 켠 프로그램은 다음 단계로 넘어오면 꺼진다.
+          if ('${{ matrix.part }}' -eq 'camera') { Start-Process C:\vcam\vcam_host.exe start -WindowStyle Hidden; Start-Sleep 5; C:\vcam\vcam_host.exe list }
+          # 윈도우는 사용자가 처음 로그인하고 한 시간 동안 알림을 모두 미룬다. 시계를 돌려놓고, 저절로 다시 맞춰지지 않게 한다.
+          if ('${{ matrix.part }}' -eq 'toast') { Stop-Service w32time, vmictimesync -Force -ErrorAction SilentlyContinue; Set-Date (Get-Date).AddHours(2) }
+          windows/check.ps1 ${{ matrix.part }} $env:RUNNER_TEMP/check
+          $code = $LASTEXITCODE
+          if ('${{ matrix.part }}' -eq 'monitors') { windows/check.ps1 monitors $env:RUNNER_TEMP/check/scaled -Scale 2; $code += $LASTEXITCODE }
+          if ('${{ matrix.part }}' -eq 'toast') { Set-Date (Get-Date).AddHours(-2) }
+          exit $code
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.part }}
+          path: ${{ runner.temp }}/check
+          retention-days: 1

@@ -1,0 +1,45 @@
+<Window x:Class="CafeMode.ReceiptWindow" Title="카페 영수증" ThemeMode="Dark" Background="#2B1F17" SizeToContent="WidthAndHeight" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" FontSize="14"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Window.Resources>
+    <Style x:Key="Cut" TargetType="Line">
+      <Setter Property="X2" Value="242" />
+      <Setter Property="Stroke" Value="#66000000" />
+      <Setter Property="StrokeDashArray" Value="4 3" />
+      <Setter Property="Margin" Value="0,13" />
+    </Style>
+    <Style x:Key="Value" TargetType="TextBlock">
+      <Setter Property="DockPanel.Dock" Value="Right" />
+    </Style>
+  </Window.Resources>
+  <StackPanel Margin="24">
+    <Border HorizontalAlignment="Center">
+      <Border.Effect><DropShadowEffect BlurRadius="24" ShadowDepth="8" Direction="270" Opacity="0.4" /></Border.Effect>
+      <Border x:Name="Paper" Width="290" Padding="24,24,24,30" Background="#FDFBF2" TextElement.Foreground="Black" TextElement.FontSize="13" SizeChanged="Tear">
+        <StackPanel>
+          <TextBlock Style="{StaticResource Glyph}" Text="&#xEC32;" FontSize="28" HorizontalAlignment="Center" />
+          <TextBlock Text="카페 영수증" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,8,0,4" />
+          <TextBlock Text="{Binding StartedAt}" FontSize="11" Opacity="0.6" HorizontalAlignment="Center" />
+          <Line Style="{StaticResource Cut}" />
+          <DockPanel><TextBlock Style="{StaticResource Value}" Text="{Binding Stayed}" /><TextBlock Text="머문 시간" /></DockPanel>
+          <DockPanel Margin="0,8"><TextBlock Style="{StaticResource Value}" Text="{Binding Drinks}" /><TextBlock Text="음료" /></DockPanel>
+          <DockPanel><TextBlock Style="{StaticResource Value}" Text="{Binding Energy}" /><TextBlock Text="콘센트로 쓴 전기" /></DockPanel>
+          <Line Style="{StaticResource Cut}" />
+          <DockPanel>
+            <TextBlock Style="{StaticResource Value}" Text="{Binding Won}" FontSize="24" FontWeight="ExtraBold" />
+            <TextBlock Text="전기요금" FontSize="15" FontWeight="Bold" VerticalAlignment="Bottom" Margin="0,0,0,4" />
+          </DockPanel>
+          <TextBlock x:Name="Coffee" Text="{Binding Coffee}" FontSize="12" FontWeight="Medium" TextAlignment="Center" Margin="0,10,0,0" />
+          <Line Style="{StaticResource Cut}" />
+          <TextBlock Text="{Binding Basis}" FontSize="10" Opacity="0.6" TextAlignment="Center" TextWrapping="Wrap" />
+          <TextBlock x:Name="Maker" FontSize="10" Opacity="0.6" TextAlignment="Center" Margin="0,2,0,0" />
+        </StackPanel>
+      </Border>
+    </Border>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+      <Button x:Name="Copy" Content="이미지 복사" Click="CopyPaper" />
+      <Button Content="개발자도 한 잔" Margin="8,0" Click="BuyCoffee" />
+      <Button Content="카페에서 나가기" Click="Leave" />
+    </StackPanel>
+  </StackPanel>
+</Window>

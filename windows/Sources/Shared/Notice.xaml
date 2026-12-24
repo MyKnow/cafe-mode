@@ -1,0 +1,13 @@
+<my:Floating x:Class="CafeMode.Notice" Title="카페 모드 알림" Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}" FontSize="14" Width="400" SizeToContent="Height"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:my="clr-namespace:CafeMode">
+  <DockPanel Margin="14">
+    <Label x:Name="Symbol" DockPanel.Dock="Left" Style="{StaticResource Badge}" Width="36" Height="36" FontSize="17" VerticalAlignment="Top" />
+    <Button DockPanel.Dock="Right" Style="{StaticResource Plain}" Content="&#xE711;" FontFamily="{DynamicResource SymbolThemeFontFamily}" FontSize="12"
+            Width="28" Height="28" Padding="0" VerticalAlignment="Top" Click="PressClose" AutomationProperties.Name="닫기" />
+    <StackPanel Margin="12,0,4,0">
+      <TextBlock x:Name="Head" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive" />
+      <TextBlock x:Name="Detail" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
+      <Button x:Name="Press" Style="{DynamicResource AccentButtonStyle}" HorizontalAlignment="Left" Margin="0,10,0,0" Click="PressAction" />
+    </StackPanel>
+  </DockPanel>
+</my:Floating>

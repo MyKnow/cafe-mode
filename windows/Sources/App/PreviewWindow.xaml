@@ -1,0 +1,16 @@
+<Window x:Class="CafeMode.PreviewWindow" Title="카페 모드" Width="960" Height="690" MinWidth="640" MinHeight="460" WindowStartupLocation="CenterScreen" FontSize="14"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:my="clr-namespace:CafeMode">
+  <DockPanel>
+    <DockPanel DockPanel.Dock="Bottom" Margin="16,12">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+        <Button Content="30초만 체험하기" Margin="0,0,8,0" Click="StartTrial" />
+        <Button Style="{DynamicResource AccentButtonStyle}" Content="자리 비우기" Click="StartAway" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal">
+        <Button Content="설정…" Margin="0,0,8,0" Click="ShowSettings" />
+        <Button x:Name="Face" Click="Enroll" />
+      </StackPanel>
+    </DockPanel>
+    <my:ScreenHost x:Name="Host" />
+  </DockPanel>
+</Window>

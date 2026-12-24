@@ -1,3 +1,6 @@
 CafeMode.app
+/CafeMode/
 .build/
 .DS_Store
+bin/
+obj/

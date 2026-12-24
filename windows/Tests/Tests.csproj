@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 화면이나 장치를 쓰지 않는 파일만 골라 시험한다. 그래서 맥에서도 돌아간다. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CafeMode</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Sources/App/PanelState.cs;../Sources/App/SettingsState.cs;../Sources/Shared/Saved.cs" />
+    <Compile Include="../Sources/Away/AwayRules.cs;../Sources/Away/Buddy.cs;../Sources/Away/Message.cs;../Sources/Away/UseWatch.cs" />
+    <Compile Include="../Sources/Cafe/Receipt.cs;../Sources/Cafe/Visit.cs;../Sources/Cafe/WallMeter.cs;../Sources/Cafe/Words.cs" />
+    <Compile Include="../Sources/Face/Enrollment.cs;../Sources/Face/FaceFinder.cs;../Sources/Face/FacePrint.cs;../Sources/Face/FaceReader.cs" />
+    <Compile Include="../Sources/Face/Look.cs;../Sources/Face/Network.cs;../Sources/Face/OwnerFace.cs;../Sources/Face/Pace.cs;../Sources/Face/Picture.cs" />
+    <Compile Include="../Sources/Speaker/SpeakerRules.cs" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+</Project>

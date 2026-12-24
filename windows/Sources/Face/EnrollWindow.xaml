@@ -1,0 +1,14 @@
+<Window x:Class="CafeMode.EnrollWindow" Title="얼굴 등록" ThemeMode="Dark" Background="#1C130D" Width="480" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" FontSize="14"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:my="clr-namespace:CafeMode">
+  <StackPanel Margin="20,16,20,24">
+    <my:CupMirror x:Name="Cup" />
+    <TextBlock x:Name="Head" Text="주인인지 확인하고 있어요" FontSize="20" FontWeight="Bold" TextAlignment="Center" TextWrapping="Wrap" Margin="0,18,0,0" AutomationProperties.LiveSetting="Polite" />
+    <TextBlock x:Name="Detail" Text="다른 사람이 자기 얼굴을 등록하지 못하게 하려는 거예요." TextAlignment="Center" TextWrapping="Wrap"
+               Foreground="{DynamicResource TextFillColorSecondaryBrush}" MinHeight="40" Margin="0,8,0,0" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
+      <Button x:Name="Leave" Content="취소" Padding="16,7" Margin="0,0,8,0" IsCancel="True" Click="Close" />
+      <Button x:Name="Next" Style="{DynamicResource AccentButtonStyle}" Content="이대로 마치기" Padding="16,7" IsEnabled="False" Click="GoNext" />
+    </StackPanel>
+  </StackPanel>
+</Window>

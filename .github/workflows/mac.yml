@@ -1,0 +1,27 @@
+# 맥 앱이 README에 적은 가장 낮은 Xcode로도 만들어지는지 본다.
+# 최신 Xcode에서는 멀쩡해서 모르고 지나가는 문제가 있다.
+name: 맥 앱
+
+on:
+  push:
+    branches: [main]
+    paths: [mac/**, screen/**, .github/workflows/mac.yml]
+  pull_request:
+    paths: [mac/**, screen/**, .github/workflows/mac.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Xcode 16.0
+    runs-on: macos-15
+    timeout-minutes: 10
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.0.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+      - name: 만들기
+        run: ./mac/build.sh
+      - name: 시험
+        run: swift test --package-path mac

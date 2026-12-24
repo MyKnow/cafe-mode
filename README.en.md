@@ -26,7 +26,7 @@ The app never connects to the internet, and camera images are never saved. It is
 
 ## Install
 
-Requires macOS 14 or later and Xcode. Tested only on one M5 Pro MacBook Pro with macOS 27.3.
+Requires macOS 14.5 or later and Xcode 16 or later. Tested only on one M5 Pro MacBook Pro with macOS 27.3 and Xcode 27.3.
 
 ```bash
 git clone https://github.com/MyKnow/cafe-mode.git
@@ -34,6 +34,8 @@ cd cafe-mode
 ./mac/build.sh
 open CafeMode.app
 ```
+
+On first launch a guide opens and a coffee cup icon appears in the menu bar. Click it for the panel. If the notch hides it, open the app again.
 
 ## Buy me a coffee
 

@@ -1,4 +1,4 @@
-// swift-tools-version: 5.10
+// swift-tools-version: 6.0
 import PackageDescription
 
 let package = Package(
@@ -7,5 +7,6 @@ let package = Package(
     targets: [
         .executableTarget(name: "CafeMode", path: "Sources"),
         .testTarget(name: "CafeModeTests", dependencies: ["CafeMode"], path: "Tests", exclude: ["drawn-face.png"]),
-    ]
+    ],
+    swiftLanguageModes: [.v5]
 )

@@ -26,6 +26,6 @@ struct Person: Equatable {
             return !faces.contains { around.contains(CGPoint(x: $0.midX, y: $0.midY)) }
         }
         return faces.map { Person(x: 1 - $0.midX, y: 1 - $0.midY, size: $0.height * 1.3) }
-            + faceless.map { Person(x: 1 - $0.midX, y: 1 - ($0.maxY - $0.height * 0.2), size: $0.height * 0.4) }
+            + faceless.map { Person(x: 1 - $0.midX, y: 1 - $0.maxY + $0.height * 0.2, size: $0.height * 0.4) }
     }
 }

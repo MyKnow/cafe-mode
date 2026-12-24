@@ -2,7 +2,8 @@
 (function () {
   'use strict';
 
-  const FONT = 'Menlo, Consolas, "DejaVu Sans Mono", monospace';
+  // ‿는 Menlo에 없다. Courier를 적어 두지 않으면 실제 화면과 설정 창의 작은 그림에 서로 다른 글꼴로 나온다.
+  const FONT = 'Menlo, Consolas, "DejaVu Sans Mono", Courier, monospace';
 
   // 표정별 글자. 눈이 두 글자면 왼쪽, 오른쪽에 하나씩 쓴다.
   const EYES = { calm: '•', alert: 'O', squint: '¬', blink: '-', sleepy: '-', happy: '^', angry: '><' };

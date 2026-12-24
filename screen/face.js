@@ -87,6 +87,15 @@
     if (face.gape > 0.1) { g.moveTo(-width * 0.5, 0.08); g.bezierCurveTo(-width * 0.5, 0.3, width * 0.5, 0.3, width * 0.5, 0.08); }
   }
 
+  // 한쪽 입꼬리에서 다른 쪽까지 잇는 입술. deep이 양수이면 아래로 휜다.
+  // 굽은 선 하나로 그으면, 거의 곧을 때 WebKit이 양 끝을 가시처럼 길게 그린다. 그래서 짧은 직선으로 나눠 긋는다.
+  function lip(g, from, to, deep) {
+    for (let i = 1; i <= 32; i++) {
+      const t = i / 32;
+      g.lineTo(from + (to - from) * t * t * (3 - 2 * t), deep * 3 * t * (1 - t));
+    }
+  }
+
   function mouth(g, face, c) {
     if (c.lips === 'none') return;
     const width = face.mouth * c.grin, pen = 0.075 * c.pen, isOpen = face.gape > 0.02, isRound = face.round > 0.5;
@@ -94,8 +103,9 @@
 
     const high = (face.smile - face.gape * face.round) * 1.33, low = (face.smile + face.gape) * 1.33;
     const lips = () => {
-      path(g, [-width, 0], [-width, high, width, high, width, 0]);
-      if (isOpen) { g.bezierCurveTo(width, low, -width, low, -width, 0); g.closePath(); }
+      path(g, [-width, 0]);
+      lip(g, -width, width, high);
+      if (isOpen) { lip(g, width, -width, low); g.closePath(); }
     };
     if (isOpen) {
       fill(g, c.ink, lips);

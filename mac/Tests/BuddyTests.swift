@@ -39,6 +39,15 @@ final class BuddyTests: XCTestCase {
             """), [])
     }
 
+    /// WebKit은 거의 곧은 굽은 선의 양 끝을 가시처럼 길게 그린다. 입이 곧게 펴질 때 그런 선을 쓰지 않는지 본다.
+    func testAlmostStraightMouthsAreNotCurves() throws {
+        XCTAssertEqual(try faces(where: """
+            // 시작점과 조절점 둘과 끝점의 높이가 거의 같은 선
+            return [1e-3, -1e-3].some((smile) => draw({ ...mood, smile }).some((call, i, calls) =>
+                call === 'bezierCurveTo' && [-1, 2, 4].every((n) => Math.abs(calls[i + n] - calls[i + 6]) < 0.01)));
+            """), [])
+    }
+
     /// 얼굴마다 여섯 표정으로 check를 돌려서 참이 나온 것. draw는 그리는 대신 무엇을 그리라고 했는지를 차례로 돌려준다.
     private func faces(where check: String) throws -> [String] {
         try XCTUnwrap(page().evaluateScript("""

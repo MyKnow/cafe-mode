@@ -65,12 +65,18 @@ final class BuddyTests: XCTestCase {
             """), [])
     }
 
+    /// macOS 26은 ಠ 같은 글자에 textAlign을 적용하지 않는다. 다른 macOS에서는 멀쩡해 보여서 여기서 막는다.
+    func testLettersAreNotPlacedByTextAlign() throws {
+        XCTAssertEqual(try faces(where: "return draw(mood).includes('textAlign');"), [])
+    }
+
     /// 얼굴마다 여섯 표정으로 check를 돌려서 참이 나온 것. draw는 그리는 대신 무엇을 그리라고 했는지를 차례로 돌려준다.
     private func faces(where check: String) throws -> [String] {
         try XCTUnwrap(page().evaluateScript("""
             let calls;
             const pen = new Proxy({}, {
-                get: (_, name) => (...values) => { calls.push(name, ...values.flat()); },
+                // 돌려주는 값은 글자 폭을 잴 때만 쓴다.
+                get: (_, name) => (...values) => { calls.push(name, ...values.flat()); return { width: 0 }; },
                 set: (_, name, value) => calls.push(name, value),
             });
             const face = new Face({ style: {}, getContext: () => pen }), look = { x: 0.3, y: 0.1 };

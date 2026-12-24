@@ -10,19 +10,19 @@
   const MOUTHS = { calm: '‿', alert: 'o', squint: '_', blink: '‿', sleepy: '.', happy: '▽', angry: '~' };
   const always = (text) => Object.fromEntries(Object.keys(EYES).map((mood) => [mood, text]));
 
+  // 글자를 (x, y)에 가운데로 맞춰 쓴다. macOS 26은 ಠ에 textAlign을 적용하지 않아서 폭을 재어 맞춘다.
   function write(g, text, x, y, size) {
     g.save();
     g.translate(x, y);
     g.scale(size / 100, size / 100);
     g.font = `700 100px ${FONT}`;
-    g.fillText(text, 0, 0);
+    g.fillText(text, -g.measureText(text).width / 2, 0);
     g.restore();
   }
 
   function paint(g, s) {
     const dx = s.x * 0.17, dy = s.y * 0.16, y = -0.3;
     const [left, right = left] = this.eyes[s.mood];
-    g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.fillStyle = this.color;
     if (this.turned) { g.translate(0, y); g.rotate(Math.PI / 2); g.translate(0, -y); }

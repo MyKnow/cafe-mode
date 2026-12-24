@@ -36,7 +36,9 @@ struct SpeakerRules: Equatable {
         return .hide
     }
 
+    /// 막기를 그만둔다. 이어폰을 낀 채로 껐다 켜도 다시 막도록, 이어폰을 보았던 것도 잊는다.
     mutating func release() -> Step? {
+        output = .other
         guard isHolding else { return nil }
         isHolding = false
         return .unmute

@@ -65,6 +65,8 @@ final class EnrollWindow: NSWindow, NSWindowDelegate {
     }
 
     func saw(_ look: Look) {
+        // 잠그면 그만둔다. 잠근 동안 카메라를 켜 두지 않고, 그사이 앞에 앉은 사람을 등록하지도 않는다.
+        if LockScreen.isShowing { return close() }
         // 등록하는 사람이 가장 가까이 있다. 멀리 있는 얼굴은 비교하지 않으므로 여기 오지 않는다.
         let face = look.faces.first
         if let owner { return showScore(face.map(owner.likeness)) }

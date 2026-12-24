@@ -38,6 +38,13 @@ final class SpeakerTests: XCTestCase {
         XCTAssertNil(rules.outputChanged(to: .speaker, speakerMuted: false))
     }
 
+    func testSwitchingOffAndOnGuardsAgain() {
+        var rules = SpeakerRules()
+        _ = rules.outputChanged(to: .earphones, speakerMuted: false)
+        XCTAssertEqual(rules.release(), .unmute)
+        XCTAssertEqual(rules.outputChanged(to: .earphones, speakerMuted: false), .mute, "이어폰은 그대로 끼고 있다")
+    }
+
     func testTakesOverAfterACrash() {
         var rules = SpeakerRules(isHolding: true)
         XCTAssertEqual(rules.outputChanged(to: .speaker, speakerMuted: true), .tell)

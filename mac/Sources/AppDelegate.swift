@@ -186,7 +186,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
     private var settingsState: SettingsState {
         SettingsState(
-            message: message, canUseFace: FaceReader.version != nil, hasFace: OwnerFace.current != nil,
+            message: message, buddy: BuddyChoice.current, canUseFace: FaceReader.version != nil, hasFace: OwnerFace.current != nil,
             hasFaceFile: FileManager.default.fileExists(atPath: OwnerFace.file.path),
             fan: fans?.level, fanNow: fans?.summary ?? "", guardsSpeaker: speaker?.isOn,
             reminder: tab.remindAfter, opensAtLogin: SMAppService.mainApp.status == .enabled
@@ -198,6 +198,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         case .message(let text):
             message = Message.clean(text)
             preview?.tell("setMessage", message)
+        case .buddy(let buddy):
+            BuddyChoice.current = buddy
+            preview?.tell("setCharacter", buddy.pick())
         case .enroll: enroll()
         case .eraseFace: eraseFace()
         case .preview: showWindow()

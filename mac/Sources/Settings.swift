@@ -4,6 +4,7 @@ import SwiftUI
 /// 설정 창에 보여 줄 지금 값
 struct SettingsState: Equatable {
     var message = Message.standard
+    var buddy = BuddyChoice()
     var canUseFace = true
     var hasFace = false
     /// macOS가 바뀌어 못 쓰게 된 얼굴도 지울 수는 있어야 한다.
@@ -35,7 +36,7 @@ enum Message {
 
 @MainActor
 final class SettingsModel: ObservableObject {
-    enum Action { case message(String), enroll, eraseFace, preview, fan(FanLevel), tryFan, speaker(Bool), reminder(Double), login(Bool), guide, home, coffee, quit }
+    enum Action { case message(String), buddy(BuddyChoice), enroll, eraseFace, preview, fan(FanLevel), tryFan, speaker(Bool), reminder(Double), login(Bool), guide, home, coffee, quit }
 
     @Published private(set) var state: SettingsState
     private let read: () -> SettingsState
@@ -71,6 +72,9 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
+            Section("캐릭터") {
+                BuddyPicker(choice: state.buddy) { model.do(.buddy($0)) }
+            }
             Section("자리 비움 화면") {
                 TextField("문구", text: $message, prompt: Text(Message.standard))
                     .onChange(of: message) { model.do(.message(message)) }
@@ -144,7 +148,7 @@ final class SettingsWindow: NSWindow {
         content.sizingOptions = [.minSize]
         contentViewController = content
         let room = (NSScreen.main?.visibleFrame.height ?? 800) - 60
-        setContentSize(NSSize(width: 460, height: min(764, room)))
+        setContentSize(NSSize(width: 460, height: min(1010, room)))
         center()
     }
 

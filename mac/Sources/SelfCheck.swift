@@ -30,6 +30,7 @@ enum SelfCheck {
             case "panel": await panel(folder)
             case "settings": await settings(folder)
             case "guide": await guide(folder)
+            case "buddies": await buddies(folder)
             case "notice": await notice(folder)
             case "receipt": await receipt(folder)
             case "speaker": await speaker(folder)
@@ -161,6 +162,32 @@ enum SelfCheck {
         }
     }
 
+    /// 화면 쪽 얼굴을 모두 그려서 설정에 쓸 목록과 작은 그림을 folder/characters에 만들고, 앱에 든 것과 같은지 본다.
+    private static func buddies(_ folder: URL) async {
+        let screen = ScreenView(message: "점검 중"), out = folder.appending(path: "characters")
+        await pause(1.5)
+        guard let list = try? await screen.evaluateJavaScript("JSON.stringify(CupFace.families, null, 1)") as? String,
+              let families = try? JSONDecoder().decode([Buddy.Family].self, from: Data(list.utf8)) else { return check("list", false) }
+        try? FileManager.default.removeItem(at: out)
+        try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+        check("list written", (try? list.write(to: out.appending(path: "list.json"), atomically: true, encoding: .utf8)) != nil, families.map { "\($0.id) \($0.items.count)" })
+        check("same list in the app", families == Buddy.families)
+        var size = 0, missing: [String] = [], drawn: Set<Data> = []
+        for family in families {
+            try? FileManager.default.createDirectory(at: out.appending(path: family.id), withIntermediateDirectories: true)
+            for buddy in family.items {
+                let draw = "(() => { const c = document.createElement('canvas'), f = new CupFace(c); f.wear('\(buddy.id)'); f.resize(36, 2); f.draw(CupFace.moods.calm, 1, [{ x: 0, y: 0 }, { x: 0, y: 0 }]); return c.toDataURL().split(',')[1]; })()"
+                let png = (try? await screen.evaluateJavaScript(draw) as? String).flatMap { Data(base64Encoded: $0) } ?? Data()
+                try? png.write(to: out.appending(path: "\(buddy.id).png"))
+                size += png.count
+                drawn.insert(png)
+                if Buddy.picture(buddy.id) == nil { missing.append(buddy.id) }
+            }
+        }
+        check("every picture is different", drawn.count == families.flatMap(\.items).count, "\(drawn.count) pictures, \(size / 1024) KB")
+        check("every picture is in the app", missing.isEmpty, missing.count)
+    }
+
     /// 진짜 설정은 바꾸지 않고 창과 단축키만 보고, 꾸며 낸 값으로 모양을 찍는다.
     private static func settings(_ folder: URL) async {
         guard let app = NSApp.delegate as? AppDelegate else { return check("app", false) }
@@ -187,8 +214,11 @@ enum SelfCheck {
         await pause(0.5)
         check("closes by shortcut", !window.isVisible)
 
-        var sample = SettingsState(message: "화장실 다녀올게요", hasFace: true, hasFaceFile: true, fan: .normal, fanNow: "지금 2,502rpm, 조용한 편", guardsSpeaker: true, opensAtLogin: true)
-        let model = SettingsModel(read: { sample }, act: { if case .message(let text) = $0 { sample.message = Message.clean(text) } })
+        var sample = SettingsState(message: "화장실 다녀올게요", buddy: BuddyChoice(id: "dot/cat"), hasFace: true, hasFaceFile: true, fan: .normal, fanNow: "지금 2,502rpm, 조용한 편", guardsSpeaker: true, opensAtLogin: true)
+        let model = SettingsModel(read: { sample }, act: { 
+            if case .message(let text) = $0 { sample.message = Message.clean(text) }
+            if case .buddy(let buddy) = $0 { sample.buddy = buddy }
+        })
         for look in [NSAppearance.Name.aqua, .darkAqua] {
             let window = SettingsWindow(model: model)
             window.appearance = NSAppearance(named: look)

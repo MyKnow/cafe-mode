@@ -11,6 +11,7 @@ final class ScreenView: WKWebView, WKNavigationDelegate {
         navigationDelegate = self
         setValue(false, forKey: "drawsBackground")
         tell("setMessage", message)
+        tell("setCharacter", BuddyChoice.current.pick())
         guard let folder = Bundle.main.resourceURL?.appending(path: "screen", directoryHint: .isDirectory) else { return }
         var page = folder.appending(path: "index.html")
         if preview { page.append(queryItems: [URLQueryItem(name: "preview", value: "1")]) }

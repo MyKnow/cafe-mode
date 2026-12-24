@@ -8,15 +8,7 @@
   const MANUAL = query.has('manual');
   const DEFAULT_LINK = 'https://github.com/MyKnow/cafe-mode';
 
-  // top/bottom: 눈꺼풀이 열린 정도, tilt: 화난 기울기, curve: 감았을 때 휘는 방향, brow: 스푼 높이
-  const FACES = {
-    calm: { top: 0.86, bottom: 0.97, tilt: 0, curve: 0.13, pupil: 1, brow: 0, browTilt: 0.03 },
-    alert: { top: 1, bottom: 1, tilt: 0, curve: 0.13, pupil: 1.3, brow: 0.9, browTilt: -0.05 },
-    squint: { top: 0.5, bottom: 0.62, tilt: 0.05, curve: 0.13, pupil: 0.88, brow: -0.9, browTilt: 0.08 },
-    angry: { top: 0.72, bottom: 0.84, tilt: 0.42, curve: 0.13, pupil: 0.8, brow: -0.7, browTilt: 0.27 },
-    sleepy: { top: 0.3, bottom: 0.94, tilt: -0.05, curve: 0.18, pupil: 1.05, brow: -0.5, browTilt: -0.1 },
-    happy: { top: 0, bottom: 0, tilt: 0, curve: -0.46, pupil: 1, brow: 0.5, browTilt: -0.07 },
-  };
+  const FACES = CupFace.moods;
   const NEAR = 0.36;          // 화면 높이의 이만큼을 머리가 차지하면 바로 앞에 온 것으로 본다
   const FORGET_AFTER = 1.3;   // 이 시간(초) 동안 안 보이면 지나간 것으로 본다
   const SLEEPY_AFTER = 40;
@@ -28,7 +20,7 @@
 
   const s = {
     t: 0, mode: 'away', people: [], seenAt: -99, metAt: -99, target: null, quietSince: 0,
-    look: { x: 0, y: 0, vx: 0, vy: 0 }, near: 0, face: { ...FACES.calm }, name: 'calm',
+    look: { x: 0, y: 0, vx: 0, vy: 0 }, near: 0, face: { ...CupFace.moods.calm }, name: 'calm',
     blinkAt: 2.4, blink: 1, blinkT: 9, jitter: { x: 0, y: 0 }, jitterAt: 0, touchedAt: -99,
     lockAt: null, known: [], watching: false, message: '금방 돌아올게요', awaySeconds: null, startedAt: 0, link: DEFAULT_LINK, showCard: true,
     card: { leg: 0, forward: true, p: 0, x: 0, y: 0, moving: false, wait: 5 },
@@ -40,13 +32,13 @@
     H = window.innerHeight;
     unit = Math.min(W / 1512, H / 982);
     document.documentElement.style.setProperty('--u', `${unit}px`);
-    const R = 176 * unit;
+    const R = 160 * unit;
     face.resize(R, Math.min(2, window.devicePixelRatio || 1));
-    eyesY = H * 0.415;
+    eyesY = H * 0.41;
     const c = $('face').style;
     c.left = `${W / 2 - face.w / 2}px`;
     c.top = `${eyesY - face.middle}px`;
-    $('words').style.top = `${eyesY + R * 1.24}px`;
+    $('words').style.top = `${eyesY + R * 1.42}px`;
     s.card.stops = null;
   }
 
@@ -54,7 +46,7 @@
   function stops() {
     const el = $('card');
     const w = el.offsetWidth, h = el.offsetHeight, m = 44 * unit;
-    const left = m, right = W - w - m, top = m, mid = H * 0.415 - h / 2, low = H - h - m;
+    const left = m, right = W - w - m, top = m, mid = eyesY - h / 2, low = H - h - m;
     return [[left, low], [left, mid], [left, top], [right, top], [right, mid], [right, low]]
       .map(([x, y]) => ({ x: x + w / 2, y: y + h / 2 }));
   }
@@ -200,6 +192,11 @@
     },
     setAway(seconds) { s.awaySeconds = seconds; },
     setMessage(text) { s.message = text; },
+    // 이름은 faces 폴더에 있다. 예: cafe/mug, dot/bean
+    setCharacter(name) {
+      face.wear(name);
+      document.body.style.background = face.design.paper;
+    },
     setLink(link) { s.link = link; drawCard(); },
     setCard(on) { s.showCard = on; drawCard(); },
     setHint(on) { $('hint').hidden = !on; },
@@ -221,6 +218,7 @@
   window.addEventListener('resize', layout);
   $('face').addEventListener('contextrestored', layout);
   layout();
+  window.cafe.setCharacter('dot/dot');
   drawCard();
   step(0);
 

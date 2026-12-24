@@ -7,7 +7,6 @@
   --cream-dim: #b7a791;
   --paper: #fffdf7;
   --ink: #23150d;
-  --cobalt: #2f4f9e;
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -69,7 +68,7 @@ body {
   background: #4fcf75;
 }
 
-/* 테이블 위를 미끄러져 다니는 종이 카드. 잔과 스푼 밑으로 지나간다. */
+/* 테이블 위를 미끄러져 다니는 종이 카드. 잔 밑으로 지나간다. */
 #card {
   position: absolute;
   z-index: 1;
@@ -79,7 +78,7 @@ body {
   padding: calc(18 * var(--u)) calc(18 * var(--u)) calc(14 * var(--u));
   background: var(--paper);
   border-radius: calc(14 * var(--u));
-  box-shadow: inset 0 0 0 calc(3 * var(--u)) var(--paper), inset 0 0 0 calc(5 * var(--u)) var(--cobalt), 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(0, 0, 0, .55);
+  box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(0, 0, 0, .55);
   color: var(--ink);
   text-align: center;
   will-change: transform;

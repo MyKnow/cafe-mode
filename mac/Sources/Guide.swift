@@ -40,7 +40,7 @@ struct Guide: View {
 
     private var title: String {
         switch step {
-        case .eyes: "자리를 비우면, 커피잔이 지켜봐요"
+        case .eyes: "자리를 비우면, 얘가 지켜봐요"
         case .face: "돌아오면 얼굴로 열려요"
         case .icon: "커피잔은 메뉴 막대에 있어요"
         }
@@ -48,7 +48,7 @@ struct Guide: View {
 
     private var detail: String {
         switch step {
-        case .eyes: "화면을 가리고, 지나가는 사람을 눈으로 따라가요.\n위에서 마우스를 움직이거나 클릭해 보세요."
+        case .eyes: "화면을 가리고, 지나가는 사람을 눈으로 따라가요.\n위에서 마우스를 움직이거나 클릭해 보세요. 얼굴은 설정에서 바꿀 수 있어요."
         case .face: "사진이나 영상은 저장하지 않아요. 얼굴은 숫자로 바꿔 이 맥에만 둬요.\n주인 사진이나 닮은 가족에게도 열릴 수 있으니, 중요한 자료가 있으면 맥을 잠그세요."
         case .icon: "팬이 시끄러워지거나 이어폰이 끊기면 알려 드려요.\n자리 비우기와 음료 타이머는 커피잔을 눌러서 켜요."
         }
@@ -99,7 +99,7 @@ struct Guide: View {
         show(step)
     }
 
-    /// 얼굴 이야기를 할 때는 커피잔도 주인을 반긴다.
+    /// 얼굴 이야기를 할 때는 화면 속 얼굴도 주인을 반긴다.
     private func show(_ step: Step) { screen.tell(step == .face ? "welcome" : "reset") }
 
     private struct Screen: NSViewRepresentable {

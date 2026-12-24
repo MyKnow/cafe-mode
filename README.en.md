@@ -2,14 +2,18 @@
 
 **Leave your seat, and your MacBook starts staring at passers-by.**
 
-![Coffee cup eyes following a passer-by](docs/away.gif)
+![Two white dot eyes on a black screen following a passer-by](docs/away.gif)
 
 A menu bar app for people who work from cafes. The app itself is in Korean for now.
 
-- **Away screen:** covers the display when you leave and opens with your face when you return. Coffee cup eyes follow whoever walks past.
+- **Away screen:** covers the display when you leave and opens with your face when you return. The face on it follows whoever walks past.
 - **Fan alert:** tells you when the fans get loud, which you cannot hear with noise cancelling on, and can slow down the program behind it.
 - **Earphone guard:** keeps the built-in speakers muted while you wear earphones, so nothing blares out if they disconnect.
 - **Cafe receipt:** a drink timer, plus what your electricity actually cost the cafe.
+
+<img src="docs/faces.png" alt="One hundred faces in ten styles: dots, cafe friends, eyes only, shapes, animals, neon signs, chalk doodles, pixels, text faces and gadgets">
+
+Pick from **100 faces** in ten styles, or let it surprise you every time.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/panel-dark.png">

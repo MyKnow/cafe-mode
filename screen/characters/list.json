@@ -1,0 +1,472 @@
+[
+ {
+  "id": "dot",
+  "title": "점 얼굴",
+  "paper": "#000",
+  "items": [
+   {
+    "id": "dot/dot",
+    "title": "점"
+   },
+   {
+    "id": "dot/wide",
+    "title": "멍한 점"
+   },
+   {
+    "id": "dot/bean",
+    "title": "콩눈"
+   },
+   {
+    "id": "dot/cat",
+    "title": "고양이 입"
+   },
+   {
+    "id": "dot/blush",
+    "title": "발그레"
+   },
+   {
+    "id": "dot/brow",
+    "title": "눈썹"
+   },
+   {
+    "id": "dot/square",
+    "title": "네모"
+   },
+   {
+    "id": "dot/ring",
+    "title": "동그란 눈"
+   },
+   {
+    "id": "dot/lash",
+    "title": "속눈썹"
+   },
+   {
+    "id": "dot/tooth",
+    "title": "앞니"
+   }
+  ]
+ },
+ {
+  "id": "cafe",
+  "title": "카페 친구들",
+  "paper": "#1a110c",
+  "items": [
+   {
+    "id": "cafe/mug",
+    "title": "머그잔"
+   },
+   {
+    "id": "cafe/cat",
+    "title": "고양이 잔"
+   },
+   {
+    "id": "cafe/iced",
+    "title": "아이스 라테"
+   },
+   {
+    "id": "cafe/takeout",
+    "title": "종이컵"
+   },
+   {
+    "id": "cafe/matcha",
+    "title": "말차"
+   },
+   {
+    "id": "cafe/bean",
+    "title": "원두"
+   },
+   {
+    "id": "cafe/pudding",
+    "title": "푸딩"
+   },
+   {
+    "id": "cafe/toast",
+    "title": "식빵"
+   },
+   {
+    "id": "cafe/macaron",
+    "title": "마카롱"
+   },
+   {
+    "id": "cafe/teapot",
+    "title": "찻주전자"
+   }
+  ]
+ },
+ {
+  "id": "eyes",
+  "title": "눈만",
+  "paper": "#0a0a0c",
+  "items": [
+   {
+    "id": "eyes/big",
+    "title": "왕눈이"
+   },
+   {
+    "id": "eyes/one",
+    "title": "외눈이"
+   },
+   {
+    "id": "eyes/three",
+    "title": "세눈이"
+   },
+   {
+    "id": "eyes/half",
+    "title": "반달눈"
+   },
+   {
+    "id": "eyes/cat",
+    "title": "고양이 눈"
+   },
+   {
+    "id": "eyes/frog",
+    "title": "개구리 눈"
+   },
+   {
+    "id": "eyes/tall",
+    "title": "길쭉눈"
+   },
+   {
+    "id": "eyes/odd",
+    "title": "짝눈"
+   },
+   {
+    "id": "eyes/crowd",
+    "title": "여덟 눈"
+   },
+   {
+    "id": "eyes/owl",
+    "title": "부엉이 눈"
+   }
+  ]
+ },
+ {
+  "id": "shape",
+  "title": "도형 친구들",
+  "paper": "#15151b",
+  "items": [
+   {
+    "id": "shape/circle",
+    "title": "동그라미"
+   },
+   {
+    "id": "shape/square",
+    "title": "네모"
+   },
+   {
+    "id": "shape/triangle",
+    "title": "세모"
+   },
+   {
+    "id": "shape/star",
+    "title": "별"
+   },
+   {
+    "id": "shape/hexagon",
+    "title": "육각형"
+   },
+   {
+    "id": "shape/flower",
+    "title": "꽃"
+   },
+   {
+    "id": "shape/cloud",
+    "title": "구름"
+   },
+   {
+    "id": "shape/drop",
+    "title": "물방울"
+   },
+   {
+    "id": "shape/dome",
+    "title": "반달"
+   },
+   {
+    "id": "shape/pebble",
+    "title": "조약돌"
+   }
+  ]
+ },
+ {
+  "id": "animal",
+  "title": "동물",
+  "paper": "#1a1a1f",
+  "items": [
+   {
+    "id": "animal/cat",
+    "title": "검은 고양이"
+   },
+   {
+    "id": "animal/dog",
+    "title": "강아지"
+   },
+   {
+    "id": "animal/bear",
+    "title": "곰"
+   },
+   {
+    "id": "animal/rabbit",
+    "title": "토끼"
+   },
+   {
+    "id": "animal/panda",
+    "title": "판다"
+   },
+   {
+    "id": "animal/fox",
+    "title": "여우"
+   },
+   {
+    "id": "animal/frog",
+    "title": "개구리"
+   },
+   {
+    "id": "animal/pig",
+    "title": "돼지"
+   },
+   {
+    "id": "animal/penguin",
+    "title": "펭귄"
+   },
+   {
+    "id": "animal/chick",
+    "title": "병아리"
+   }
+  ]
+ },
+ {
+  "id": "neon",
+  "title": "네온사인",
+  "paper": "#0b0713",
+  "items": [
+   {
+    "id": "neon/cup",
+    "title": "커피잔"
+   },
+   {
+    "id": "neon/cat",
+    "title": "고양이"
+   },
+   {
+    "id": "neon/heart",
+    "title": "하트"
+   },
+   {
+    "id": "neon/bolt",
+    "title": "번개"
+   },
+   {
+    "id": "neon/cactus",
+    "title": "선인장"
+   },
+   {
+    "id": "neon/ghost",
+    "title": "유령"
+   },
+   {
+    "id": "neon/saturn",
+    "title": "토성"
+   },
+   {
+    "id": "neon/cone",
+    "title": "아이스크림"
+   },
+   {
+    "id": "neon/crown",
+    "title": "왕관"
+   },
+   {
+    "id": "neon/star",
+    "title": "별"
+   }
+  ]
+ },
+ {
+  "id": "chalk",
+  "title": "칠판 낙서",
+  "paper": "#1f2f29",
+  "items": [
+   {
+    "id": "chalk/sun",
+    "title": "해"
+   },
+   {
+    "id": "chalk/cloud",
+    "title": "비구름"
+   },
+   {
+    "id": "chalk/house",
+    "title": "집"
+   },
+   {
+    "id": "chalk/tree",
+    "title": "나무"
+   },
+   {
+    "id": "chalk/flower",
+    "title": "꽃"
+   },
+   {
+    "id": "chalk/snowman",
+    "title": "눈사람"
+   },
+   {
+    "id": "chalk/pencil",
+    "title": "연필"
+   },
+   {
+    "id": "chalk/mushroom",
+    "title": "버섯"
+   },
+   {
+    "id": "chalk/rocket",
+    "title": "로켓"
+   },
+   {
+    "id": "chalk/potato",
+    "title": "감자"
+   }
+  ]
+ },
+ {
+  "id": "pixel",
+  "title": "픽셀",
+  "paper": "#0d1020",
+  "items": [
+   {
+    "id": "pixel/ghost",
+    "title": "유령"
+   },
+   {
+    "id": "pixel/slime",
+    "title": "슬라임"
+   },
+   {
+    "id": "pixel/cat",
+    "title": "고양이"
+   },
+   {
+    "id": "pixel/robot",
+    "title": "로봇"
+   },
+   {
+    "id": "pixel/frog",
+    "title": "개구리"
+   },
+   {
+    "id": "pixel/mushroom",
+    "title": "버섯"
+   },
+   {
+    "id": "pixel/alien",
+    "title": "외계인"
+   },
+   {
+    "id": "pixel/chick",
+    "title": "병아리"
+   },
+   {
+    "id": "pixel/pumpkin",
+    "title": "호박"
+   },
+   {
+    "id": "pixel/cup",
+    "title": "커피잔"
+   }
+  ]
+ },
+ {
+  "id": "text",
+  "title": "글자 표정",
+  "paper": "#0c0f0d",
+  "items": [
+   {
+    "id": "text/paren",
+    "title": "괄호"
+   },
+   {
+    "id": "text/bear",
+    "title": "곰"
+   },
+   {
+    "id": "text/robot",
+    "title": "로봇"
+   },
+   {
+    "id": "text/cat",
+    "title": "고양이"
+   },
+   {
+    "id": "text/brace",
+    "title": "중괄호"
+   },
+   {
+    "id": "text/cheer",
+    "title": "만세"
+   },
+   {
+    "id": "text/side",
+    "title": "옆으로 누움"
+   },
+   {
+    "id": "text/shades",
+    "title": "선글라스"
+   },
+   {
+    "id": "text/judge",
+    "title": "못마땅"
+   },
+   {
+    "id": "text/stone",
+    "title": "바둑알"
+   }
+  ]
+ },
+ {
+  "id": "gadget",
+  "title": "기계 친구들",
+  "paper": "#14161c",
+  "items": [
+   {
+    "id": "gadget/tv",
+    "title": "텔레비전"
+   },
+   {
+    "id": "gadget/computer",
+    "title": "옛날 컴퓨터"
+   },
+   {
+    "id": "gadget/game",
+    "title": "게임기"
+   },
+   {
+    "id": "gadget/phone",
+    "title": "스마트폰"
+   },
+   {
+    "id": "gadget/camera",
+    "title": "카메라"
+   },
+   {
+    "id": "gadget/robot",
+    "title": "로봇"
+   },
+   {
+    "id": "gadget/toaster",
+    "title": "토스터"
+   },
+   {
+    "id": "gadget/radio",
+    "title": "라디오"
+   },
+   {
+    "id": "gadget/washer",
+    "title": "세탁기"
+   },
+   {
+    "id": "gadget/clock",
+    "title": "알람 시계"
+   }
+  ]
+ }
+]

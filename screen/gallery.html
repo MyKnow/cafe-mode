@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>캐릭터 모아 보기</title>
+  <style>
+    body { margin: 0; padding: 28px; background: #1c130d; color: #f5ecdd; font: 600 15px -apple-system, "Segoe UI", sans-serif; text-align: center; }
+    nav { margin-bottom: 20px; }
+    button { margin: 3px; padding: 8px 14px; border: 0; border-radius: 99px; background: #3a281c; color: inherit; font: inherit; }
+    button[aria-pressed=true] { background: #a0673c; }
+    section { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px 0; margin-bottom: 18px; padding: 18px 12px; border-radius: 20px; }
+    h2 { grid-column: 1 / -1; margin: 0; font-size: 19px; }
+    canvas { display: block; margin: auto; }
+  </style>
+</head>
+<body>
+  <nav></nav>
+  <main></main>
+  <script src="face.js"></script>
+  <script src="faces/dot.js"></script>
+  <script src="faces/cafe.js"></script>
+  <script src="faces/eyes.js"></script>
+  <script src="faces/shape.js"></script>
+  <script src="faces/animal.js"></script>
+  <script src="faces/neon.js"></script>
+  <script src="faces/chalk.js"></script>
+  <script src="faces/pixel.js"></script>
+  <script src="faces/text.js"></script>
+  <script src="faces/gadget.js"></script>
+  <script>
+    // 캐릭터를 고치거나 새로 그릴 때 한눈에 보는 쪽. 마우스를 따라보고, 단추로 표정을 바꾼다. 앱에서는 열지 않는다.
+    const moods = { calm: '평소', alert: '누가 지나감', squint: '바로 앞', angry: '건드림', sleepy: '졸림', happy: '주인' };
+    let mood = 'calm', mouse = { x: innerWidth / 2, y: innerHeight / 2 };
+    const faces = CupFace.families.flatMap((family) => {
+      const section = document.createElement('section'), title = document.createElement('h2');
+      title.textContent = family.title;
+      section.style.background = family.paper;
+      section.append(title);
+      document.querySelector('main').append(section);
+      return family.items.map((item) => {
+        const box = document.createElement('div'), canvas = document.createElement('canvas');
+        box.append(canvas, item.title);
+        section.append(box);
+        const face = new CupFace(canvas);
+        face.wear(item.id);
+        face.resize(32, devicePixelRatio);
+        return face;
+      });
+    });
+    const buttons = Object.entries(moods).map(([id, title]) => {
+      const button = document.createElement('button');
+      button.textContent = title;
+      button.onclick = () => { mood = id; draw(); };
+      document.querySelector('nav').append(button);
+      return [id, button];
+    });
+    function draw() {
+      for (const [id, button] of buttons) button.setAttribute('aria-pressed', id === mood);
+      for (const face of faces) {
+        const r = face.canvas.getBoundingClientRect();
+        let x = (mouse.x - r.x - r.width / 2) / 300, y = (mouse.y - r.y - r.height / 2) / 300;
+        const far = Math.max(1, Math.hypot(x, y));
+        const look = { x: x / far, y: y / far };
+        face.draw(CupFace.moods[mood], 1, [look, look]);
+      }
+    }
+    addEventListener('mousemove', (e) => { mouse = { x: e.clientX, y: e.clientY }; draw(); });
+    draw();
+  </script>
+</body>
+</html>

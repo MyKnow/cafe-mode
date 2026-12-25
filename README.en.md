@@ -42,7 +42,7 @@ The MacBook columns mean models with Apple chips. Every ✅ comes from one M5 Pr
 |---|---|---|
 | macOS 27 | Yes | A real MacBook Pro |
 | macOS 15, 26 | Yes | Virtual Macs only, without a camera, fans or a battery |
-| macOS 14.5 or later | Probably | Not run yet |
+| macOS 14 (from 14.5) | Probably | Not run yet |
 | Windows 11 (Intel, AMD) | Beta | Virtual machines only, with a fake camera and earphones |
 | Windows 11 (ARM) | Beta | Virtual machines only; locking and earphones not tested |
 | Windows 10, macOS 13 or earlier | No | |

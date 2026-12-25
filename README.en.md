@@ -53,11 +53,36 @@ The app never connects to the internet, and camera images are never saved. On Wi
 
 ## Install
 
-This is an early version, so you build it yourself. On first launch a guide opens and a coffee cup icon appears. Click it for the panel. If you cannot see the icon, open the app again.
+Download it from [Releases](https://github.com/MyKnow/cafe-mode/releases/latest). On first launch a guide opens and a coffee cup icon appears. Click it for the panel. If you cannot see the icon, open the app again.
+
+| Laptop | File |
+|---|---|
+| Mac | `CafeMode-<version>.dmg` |
+| Windows 11 (Intel, AMD) | `CafeMode-<version>-win-x64.zip` |
+| Windows 11 (ARM) | `CafeMode-<version>-win-arm64.zip` |
+
+The app never goes online, so it cannot tell you about new versions. Download the new one and replace the old one; your settings and enrolled face stay.
 
 ### Mac
 
-Requires macOS 14.5 or later and Xcode 16 or later. The icon is in the menu bar.
+Requires macOS 14.5 or later. Open the file, drag the app into Applications, and open it from there. The icon is in the menu bar.
+
+So far it has been used on only one real Mac, an M5 Pro MacBook Pro with macOS 27.3. On macOS 15 and 26 it was tested only on virtual Macs, which have no camera, fans or battery, and it has not been tried on macOS 14 yet.
+
+### Windows (beta)
+
+**The Windows version is in beta. It has not been used on a real Windows laptop yet**, only on virtual machines with a fake camera and fake earphones. Please open an issue if something looks wrong.
+
+Unzip it, move the `CafeMode` folder where you want to keep it, and open `CafeMode.exe` inside. The app is not signed yet, so Windows may show "Windows protected your PC". Choose **More info**, then **Run anyway**, or build it yourself as shown below. The icon is at the right end of the taskbar, maybe behind the ^ button.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/windows-dark.png">
+  <img src="docs/windows-light.png" alt="Left: the taskbar panel on Windows. Right: alerts for dropped AirPods and a two-hour-old drink">
+</picture>
+
+### Build it yourself
+
+On a Mac with Xcode 16 or later:
 
 ```bash
 git clone https://github.com/MyKnow/cafe-mode.git
@@ -66,13 +91,7 @@ cd cafe-mode
 open CafeMode.app
 ```
 
-So far it has been used on only one real Mac, an M5 Pro MacBook Pro with macOS 27.3. On macOS 15 and 26 it was tested only on virtual Macs, which have no camera, fans or battery, and it has not been tried on macOS 14 yet.
-
-### Windows (beta)
-
-**The Windows version is in beta. It has not been used on a real Windows laptop yet**, only on virtual machines with a fake camera and fake earphones. Please open an issue if something looks wrong.
-
-Requires Windows 11, Git and the .NET 10 SDK (`winget install Microsoft.DotNet.SDK.10`, then open a new terminal). The icon is at the right end of the taskbar, maybe behind the ^ button.
+On Windows with Git and the .NET 10 SDK (`winget install Microsoft.DotNet.SDK.10`, then open a new terminal):
 
 ```powershell
 git clone https://github.com/MyKnow/cafe-mode.git
@@ -80,11 +99,6 @@ cd cafe-mode
 dotnet publish windows/Sources -c Release -o CafeMode
 .\CafeMode\CafeMode.exe
 ```
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/windows-dark.png">
-  <img src="docs/windows-light.png" alt="Left: the taskbar panel on Windows. Right: alerts for dropped AirPods and a two-hour-old drink">
-</picture>
 
 More details are in [docs/details.md](docs/details.md), in Korean.
 

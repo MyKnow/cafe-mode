@@ -62,11 +62,38 @@
 
 ## 설치
 
-아직 시험판이라 직접 만들어서 씁니다. 처음 켜면 안내가 열리고, 커피잔 아이콘이 생깁니다. 아이콘이 안 보이면 앱을 한 번 더 여세요.
+[릴리스](https://github.com/MyKnow/cafe-mode/releases/latest)에서 파일을 내려받으세요. 처음 켜면 안내가 열리고, 커피잔 아이콘이 생깁니다. 아이콘이 안 보이면 앱을 한 번 더 여세요.
+
+| 노트북 | 받을 파일 |
+|---|---|
+| 맥 | `CafeMode-버전.dmg` |
+| 윈도우 11 (인텔, AMD) | `CafeMode-버전-win-x64.zip` |
+| 윈도우 11 (ARM) | `CafeMode-버전-win-arm64.zip` |
+
+앱은 인터넷에 연결하지 않아서 새 버전이 나와도 알려 드리지 못합니다. 새 버전은 릴리스에서 받아 덮어쓰면 됩니다. 설정과 등록한 얼굴은 그대로 남습니다.
 
 ### 맥
 
-macOS 14.5 이상과 Xcode 16 이상이 필요합니다.
+macOS 14.5 이상이 필요합니다. 받은 파일을 열고 앱을 응용 프로그램 폴더로 끌어다 놓은 다음, 거기서 여세요. 아이콘은 메뉴 막대에 생깁니다. 계속 쓰려면 패널의 **설정**에서 **맥을 켤 때 자동 실행**을 켜세요.
+
+실제로 써 본 맥은 macOS 27.3을 쓰는 M5 Pro 맥북 프로 한 대뿐입니다. macOS 15와 26에서는 카메라, 팬, 배터리가 없는 가상 맥으로만 확인했고, macOS 14에서는 아직 켜 보지 못했습니다. 팬 알림은 팬이 있는 맥에서만 나옵니다.
+
+### 윈도우 (베타)
+
+**윈도우 앱은 베타입니다. 진짜 윈도우 노트북에서는 아직 써 보지 못했습니다.** 가상 컴퓨터에서 가짜 카메라와 가짜 이어폰으로만 확인했습니다. 써 보고 이상한 점이 있으면 이슈로 알려 주세요.
+
+압축을 풀고 `CafeMode` 폴더를 두고 싶은 곳으로 옮긴 다음, 그 안의 `CafeMode.exe`를 여세요. 아직 서명이 없어서 "Windows의 PC 보호" 창이 뜰 수 있습니다. 그때는 **추가 정보**를 누르고 **실행**을 누르세요. 이 창이 마음에 걸리면 아래 방법으로 직접 만들어 쓰셔도 됩니다.
+
+아이콘은 작업 표시줄 오른쪽 끝에 생깁니다. 숨어 있으면 ^를 누르세요. 계속 쓰려면 패널의 **설정**에서 **윈도우를 켤 때 자동 실행**을 켜세요. 새 버전으로 바꿀 때는 아이콘을 오른쪽 클릭해 **카페 모드 끝내기**를 먼저 누르세요.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/windows-dark.png">
+  <img src="docs/windows-light.png" alt="왼쪽은 윈도우의 작업 표시줄 아이콘을 누르면 열리는 패널, 오른쪽은 끊긴 에어팟과 음료 시간을 알려 주는 알림 두 개">
+</picture>
+
+### 직접 만들기
+
+맥은 Xcode 16 이상이 필요합니다.
 
 ```bash
 git clone https://github.com/MyKnow/cafe-mode.git
@@ -75,15 +102,7 @@ cd cafe-mode
 open CafeMode.app
 ```
 
-아이콘은 메뉴 막대에 생깁니다. 계속 쓰려면 응용 프로그램 폴더로 옮긴 다음 패널의 **설정**에서 **맥을 켤 때 자동 실행**을 누르세요.
-
-실제로 써 본 맥은 macOS 27.3을 쓰는 M5 Pro 맥북 프로 한 대뿐입니다. macOS 15와 26에서는 카메라, 팬, 배터리가 없는 가상 맥으로만 확인했고, macOS 14에서는 아직 켜 보지 못했습니다. 팬 알림은 팬이 있는 맥에서만 나옵니다.
-
-### 윈도우 (베타)
-
-**윈도우 앱은 베타입니다. 진짜 윈도우 노트북에서는 아직 써 보지 못했습니다.** 가상 컴퓨터에서 가짜 카메라와 가짜 이어폰으로만 확인했습니다. 써 보고 이상한 점이 있으면 이슈로 알려 주세요.
-
-윈도우 11, Git, .NET 10 SDK가 필요합니다. SDK는 `winget install Microsoft.DotNet.SDK.10`으로 깔 수 있고, 깐 다음에는 터미널을 새로 열어야 합니다.
+윈도우는 Git과 .NET 10 SDK가 필요합니다. SDK는 `winget install Microsoft.DotNet.SDK.10`으로 깔고, 깐 다음에는 터미널을 새로 여세요.
 
 ```powershell
 git clone https://github.com/MyKnow/cafe-mode.git
@@ -91,13 +110,6 @@ cd cafe-mode
 dotnet publish windows/Sources -c Release -o CafeMode
 .\CafeMode\CafeMode.exe
 ```
-
-아이콘은 작업 표시줄 오른쪽 끝에 생깁니다. 숨어 있으면 ^를 누르세요. 계속 쓰려면 아이콘을 오른쪽 클릭해 **카페 모드 끝내기**를 누르고, `CafeMode` 폴더를 두고 싶은 곳으로 옮긴 다음 그 안의 `CafeMode.exe`를 여세요. 그리고 패널의 **설정**에서 **윈도우를 켤 때 자동 실행**을 켜세요.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/windows-dark.png">
-  <img src="docs/windows-light.png" alt="왼쪽은 윈도우의 작업 표시줄 아이콘을 누르면 열리는 패널, 오른쪽은 끊긴 에어팟과 음료 시간을 알려 주는 알림 두 개">
-</picture>
 
 동작 방식과 한계, 맥과 윈도우가 다른 점은 [자세히](docs/details.md)에 있습니다.
 

@@ -22,6 +22,33 @@ Pick from **100 faces** in ten styles, or let it surprise you every time.
 
 The Mac app: its menu bar panel, and the alerts for loud fans, dropped AirPods and a two-hour-old drink. The numbers and app names are made up for the picture.
 
+## What works on which laptop
+
+✅ confirmed on a real laptop · 🟡 built in, but not yet confirmed on a real laptop · ➖ not available
+
+| Feature | MacBook Pro | MacBook Air | MacBook Neo | Windows laptop (beta) |
+|---|---|---|---|---|
+| Watches passers-by | ✅ | 🟡 | 🟡 | 🟡 only when it sees a face |
+| Opens with your face | ✅ | 🟡 | 🟡 | 🟡 |
+| Opens with a fingerprint on the away screen | 🟡 | 🟡 | 🟡 models with Touch ID | ➖ lock screen only |
+| Earphone guard | 🟡 | 🟡 | 🟡 | 🟡 |
+| Drink reminder | ✅ | 🟡 | 🟡 | 🟡 |
+| Electricity on the receipt | ✅ | 🟡 | 🟡 | 🟡 estimated from the battery |
+| Fan alert | 🟡 | ➖ no fan | ➖ no fan | ➖ |
+
+The MacBook columns mean models with Apple chips. Every ✅ comes from one M5 Pro MacBook Pro. It has not been run on an Intel MacBook.
+
+| OS | Supported | Tested on |
+|---|---|---|
+| macOS 27 | Yes | A real MacBook Pro |
+| macOS 15, 26 | Yes | Virtual Macs only, without a camera, fans or a battery |
+| macOS 14.5 or later | Probably | Not run yet |
+| Windows 11 (Intel, AMD) | Beta | Virtual machines only, with a fake camera and earphones |
+| Windows 11 (ARM) | Beta | Virtual machines only; locking and earphones not tested |
+| Windows 10, macOS 13 or earlier | No | |
+
+## Privacy
+
 The app never connects to the internet, and camera images are never saved. On Windows, the Edge component that draws the screen may contact Microsoft on its own, but it never receives camera images or faces. If you enroll your face, it stays on this laptop, as numbers rather than a photo. The app is a cover, not a lock: a photo of you or a close look-alike may open it, so lock the laptop if it holds anything important.
 
 ## Install

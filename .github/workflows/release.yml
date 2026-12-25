@@ -1,4 +1,5 @@
-# 나눠 줄 윈도우 파일을 만든다. 손으로 눌러야 돌고, 릴리스에 올리는 것은 사람이 한다.
+# 나눠 줄 윈도우 파일을 만들어 릴리스 초안에 올린다. 손으로 눌러야 돌고, 초안을 공개하는 것은 사람이 한다.
+# 먼저 mac/release.sh로 만든 맥 파일로 초안(v버전)을 만들어 둔다.
 name: 윈도우 설치 파일
 
 on:
@@ -49,3 +50,30 @@ jobs:
           path: ${{ env.zip }}
           compression-level: 0
           retention-days: 3
+
+  # 만드는 쪽에는 저장소에 쓸 권한을 주지 않는다.
+  upload:
+    name: 초안에 올리기
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          file=$(ls CafeMode-*-win-x64.zip)
+          version=${file#CafeMode-}
+          version=${version%-win-x64.zip}
+          # 이미 공개한 버전은 바꾸지 않는다.
+          [ "$(gh release view "v$version" --json isDraft --jq .isDraft)" = true ]
+          sha256sum *.zip
+          gh release upload "v$version" *.zip --clobber

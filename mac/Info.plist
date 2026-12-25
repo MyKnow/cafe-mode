@@ -2,7 +2,9 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleIdentifier</key>
+  <key>CFBundleIconFile</key>
+	<string>face</string>
+	<key>CFBundleIdentifier</key>
   <string>local.cafe-mode</string>
   <key>CFBundleName</key>
   <string>카페 모드</string>
@@ -13,13 +15,13 @@
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
-  <string>0.1</string>
+  <string>0.1.0</string>
   <key>CFBundleVersion</key>
   <string>1</string>
   <key>CFBundleDevelopmentRegion</key>
   <string>ko</string>
   <key>LSMinimumSystemVersion</key>
-  <string>14.0</string>
+  <string>14.5</string>
   <key>LSUIElement</key>
   <true/>
   <key>NSCameraReactionEffectGesturesEnabledDefault</key>

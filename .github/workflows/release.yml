@@ -1,0 +1,51 @@
+# 나눠 줄 윈도우 파일을 만든다. 손으로 눌러야 돌고, 릴리스에 올리는 것은 사람이 한다.
+name: 윈도우 설치 파일
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  build:
+    name: ${{ matrix.chip }}
+    strategy:
+      matrix:
+        include:
+          - { chip: x64, os: windows-2025 }
+          - { chip: arm64, os: windows-11-arm }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      # .NET을 깔지 않은 노트북에서도 켜지게 .NET까지 넣는다.
+      - name: 만들기
+        run: |
+          dotnet publish windows/Sources -c Release -r win-${{ matrix.chip }} --self-contained -p:DebugType=none -o CafeMode
+          if ($LASTEXITCODE) { exit 1 }
+          Copy-Item LICENSE CafeMode/
+          $version = ([xml](Get-Content windows/Sources/CafeMode.csproj)).Project.PropertyGroup[0].Version
+          "zip=CafeMode-$version-win-${{ matrix.chip }}.zip" >> $env:GITHUB_ENV
+      - name: 압축하고, 푼 것이 .NET 없이 켜지는지 보기
+        run: |
+          Compress-Archive CafeMode $env:zip
+          Expand-Archive $env:zip $env:RUNNER_TEMP/unzipped
+          $env:DOTNET_ROOT = 'C:\none'; $env:DOTNET_MULTILEVEL_LOOKUP = 0
+          $app = Start-Process $env:RUNNER_TEMP/unzipped/CafeMode/CafeMode.exe -PassThru
+          if ($app.WaitForExit(8000)) { "꺼졌습니다: $($app.ExitCode)"; exit 1 }
+          $dotnet = $app.Modules | Where-Object ModuleName -eq 'coreclr.dll'
+          $dotnet.FileName
+          if ($dotnet.FileName -notlike "*unzipped*") { exit 1 }
+          $app.Kill()
+          Get-FileHash $env:zip | Format-List
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.chip }}
+          path: ${{ env.zip }}
+          compression-level: 0
+          retention-days: 3

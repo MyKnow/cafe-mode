@@ -30,8 +30,8 @@ The Mac app: its menu bar panel, and the alerts for loud fans, dropped AirPods a
 |---|---|---|---|---|
 | Watches passers-by | ✅ | 🟡 | 🟡 | 🟡 only when it sees a face |
 | Opens with your face | ✅ | 🟡 | 🟡 | 🟡 |
-| Opens with a fingerprint on the away screen | 🟡 | 🟡 | 🟡 models with Touch ID | ➖ lock screen only |
-| Earphone guard | 🟡 | 🟡 | 🟡 | 🟡 |
+| Opens with a fingerprint on the away screen | ✅ | 🟡 | 🟡 models with Touch ID | ➖ lock screen only |
+| Earphone guard | ✅ | 🟡 | 🟡 | 🟡 |
 | Drink reminder | ✅ | 🟡 | 🟡 | 🟡 |
 | Electricity on the receipt | ✅ | 🟡 | 🟡 | 🟡 estimated from the battery |
 | Fan alert | 🟡 | ➖ no fan | ➖ no fan | ➖ |

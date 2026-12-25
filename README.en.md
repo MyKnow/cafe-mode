@@ -34,7 +34,7 @@ The Mac app: its menu bar panel, and the alerts for loud fans, dropped AirPods a
 | Earphone guard | ✅ | 🟡 | 🟡 | 🟡 |
 | Drink reminder | ✅ | 🟡 | 🟡 | 🟡 |
 | Electricity on the receipt | ✅ | 🟡 | 🟡 | 🟡 estimated from the battery |
-| Fan alert | 🟡 | ➖ no fan | ➖ no fan | ➖ |
+| Fan alert | ✅ | ➖ no fan | ➖ no fan | ➖ |
 
 The MacBook columns mean models with Apple chips. Every ✅ comes from one M5 Pro MacBook Pro. It has not been run on an Intel MacBook.
 

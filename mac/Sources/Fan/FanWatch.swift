@@ -76,7 +76,7 @@ final class FanWatch {
 
     private func show(_ title: String, _ detail: String, _ button: String? = nil, _ action: (() -> Void)? = nil) {
         notice?.close()
-        notice = Notice(title, detail, symbol: "fan.fill", button: button, action: action)
+        notice = Notice(title, detail, symbol: "fan.fill", button: button, seconds: 30, action: action)
     }
 
     private func calm(_ program: BusyProgram) {

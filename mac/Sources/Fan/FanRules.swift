@@ -16,7 +16,7 @@ enum FanLevel: String, CaseIterable {
     var limit: Double? {
         switch self {
         case .off: nil
-        case .quietPlace: 0.2
+        case .quietPlace: 0.3
         case .normal: 0.35
         case .noisyPlace: 0.5
         }

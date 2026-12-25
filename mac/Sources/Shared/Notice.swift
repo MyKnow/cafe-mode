@@ -7,17 +7,26 @@ final class Notice {
     private let floating: Floating<NoticeView>
     var window: NSPanel { floating.window }
     private let action: (() -> Void)?
+    private let other: Other?
     private var left: Double
     private var isHovered = false
     private var timer: Timer?
 
-    init(_ title: String, _ detail: String, symbol: String, button: String? = nil, seconds: Double = 15, action: (() -> Void)? = nil) {
+    /// 큰 단추 밑에 작게 나오는 두 번째 단추
+    typealias Other = (title: String, action: () -> Void)
+
+    init(
+        _ title: String, _ detail: String, symbol: String, button: String? = nil, other: Other? = nil, seconds: Double = 15,
+        action: (() -> Void)? = nil
+    ) {
         self.action = action
+        self.other = other
         left = seconds
-        let view = NoticeView(title: title, detail: detail, symbol: symbol, button: button)
+        let view = NoticeView(title: title, detail: detail, symbol: symbol, button: button, other: other?.title)
         floating = Floating(view)
         var wired = view
         wired.onPress = { [weak self] in self?.pressed() }
+        wired.onOther = { [weak self] in self?.pressedOther() }
         wired.onClose = { [weak self] in self?.close() }
         wired.onHover = { [weak self] in self?.isHovered = $0 }
         floating.show(wired)
@@ -38,6 +47,11 @@ final class Notice {
         action?()
     }
 
+    func pressedOther() {
+        close()
+        other?.action()
+    }
+
     func close() {
         timer?.invalidate()
         window.orderOut(nil)
@@ -55,7 +69,9 @@ final class Notice {
 
 struct NoticeView: View {
     let title: String, detail: String, symbol: String, button: String?
+    var other: String?
     var onPress: () -> Void = {}
+    var onOther: () -> Void = {}
     var onClose: () -> Void = {}
     var onHover: (Bool) -> Void = { _ in }
 
@@ -67,9 +83,15 @@ struct NoticeView: View {
                 Text(detail).font(.system(size: 12)).foregroundStyle(.secondary).monospacedDigit().fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            if let button {
-                Button(action: onPress) { Text(button).font(.system(size: 12, weight: .semibold)).padding(.horizontal, 12).padding(.vertical, 7) }
-                    .buttonStyle(Filled(shape: Capsule())).fixedSize()
+            VStack(spacing: 6) {
+                if let button {
+                    Button(action: onPress) { Text(button).font(.system(size: 12, weight: .semibold)).padding(.horizontal, 12).padding(.vertical, 7) }
+                        .buttonStyle(Filled(shape: Capsule())).fixedSize()
+                }
+                if let other {
+                    Button(action: onOther) { Text(other).font(.system(size: 12)).padding(.horizontal, 8).padding(.vertical, 3).contentShape(Rectangle()) }
+                        .buttonStyle(.plain).foregroundStyle(.secondary).fixedSize()
+                }
             }
             Button(action: onClose) {
                 Image(systemName: "xmark").font(.system(size: 11, weight: .semibold)).frame(width: 20, height: 20).contentShape(Rectangle())

@@ -104,7 +104,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         SettingsState(
             message: message, buddy: BuddyChoice.current, canUseFace: FaceReader.isUsable, hasFace: OwnerFace.current != nil,
             hasFaceFile: FileManager.default.fileExists(atPath: OwnerFace.file.path),
-            fan: fans?.level, fanNow: fans?.summary ?? "", guardsSpeaker: speaker?.isOn,
+            fan: fans?.level, fanRaised: fans?.raisedLimit, fanNow: fans?.summary ?? "", guardsSpeaker: speaker?.isOn,
             reminder: tab.remindAfter, opensAtLogin: SMAppService.mainApp.status == .enabled
         )
     }
@@ -122,7 +122,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         case .enroll: popover.close(); enroll()
         case .eraseFace: eraseFace()
         case .fan(let isOn): fans?.isOn = isOn
-        case .fanLevel(let level): fans?.level = level
+        case .fanLevel(let level): fans?.choose(level)
+        case .resetFan: if let fans { fans.choose(fans.level) }
         case .tryFan: Task { await fans?.tell() }
         case .restore: fans?.restore()
         case .speaker(let isOn): speaker?.isOn = isOn

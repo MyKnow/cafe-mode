@@ -95,7 +95,7 @@ extension SelfCheck {
 
         var sample = SettingsState(
             message: "화장실 다녀올게요", buddy: BuddyChoice(id: "dot/cat"), hasFace: true, hasFaceFile: true,
-            fan: .normal, fanNow: "지금 2,502rpm, 조용한 편", guardsSpeaker: true, opensAtLogin: true
+            fan: .normal, fanRaised: 0.42, fanNow: "지금 2,502rpm, 조용한 편", guardsSpeaker: true, opensAtLogin: true
         )
         let model = Model(read: { sample }, act: {
             if case .message(let text) = $0 { sample.message = Message.clean(text) }
@@ -144,8 +144,8 @@ extension SelfCheck {
 
         await saveInBothLooks("notice") {
             NSWindow(contentViewController: NSHostingController(rootView: VStack(spacing: 14) {
-                NoticeView(title: "팬 소리가 커졌어요", detail: "Google Chrome에서 CPU를 많이 쓰고 있어요 (312%).", symbol: "fan.fill", button: "조용히 시키기")
-                NoticeView(title: "팬 소리가 커졌어요", detail: "CPU를 많이 쓰는 프로그램은 없어요. 그래픽 작업 중이거나 바람구멍이 막혔을 수 있어요.", symbol: "fan.fill", button: nil)
+                NoticeView(title: "팬 소리가 커졌어요", detail: "Google Chrome에서 CPU를 많이 쓰고 있어요 (312%).", symbol: "fan.fill", button: "조용히 시키기", other: "아직 괜찮아요")
+                NoticeView(title: "팬 소리가 커졌어요", detail: "CPU를 많이 쓰는 프로그램은 없어요. 그래픽 작업 중이거나 바람구멍이 막혔을 수 있어요.", symbol: "fan.fill", button: nil, other: "아직 괜찮아요")
                 NoticeView(title: "에어팟 프로 연결이 끊겼어요", detail: "소리가 새지 않게 맥북 스피커를 막아 뒀어요. 음량 키를 눌러도 다시 켜져요.", symbol: "speaker.slash.fill", button: "스피커로 듣기")
                 NoticeView(title: "음료 시킨 지 2시간 됐어요", detail: "더 있을 거라면 한 잔 더 어때요?", symbol: "cup.and.saucer.fill", button: "주문했어요")
                 HintView(text: "자리를 뜨면 화면을 덮을게요. 맥을 다시 쓰면 취소돼요.")

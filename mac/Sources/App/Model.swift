@@ -4,7 +4,7 @@ import Foundation
 enum Action {
     case away, message(String), buddy(BuddyChoice), preview
     case enroll, eraseFace
-    case fan(Bool), fanLevel(FanLevel), tryFan, restore
+    case fan(Bool), fanLevel(FanLevel), resetFan, tryFan, restore
     case speaker(Bool), listen
     case drink, reminder(Double), receipt
     case settings, guide, login(Bool), home, coffee, quit

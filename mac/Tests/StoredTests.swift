@@ -10,7 +10,7 @@ final class StoredTests: XCTestCase {
     /// 시험을 돌리는 프로그램(xctest)의 설정을 쓰므로 앱의 설정은 그대로다.
     /// 그 설정은 하나뿐이라, 시험을 나란히 돌려도 서로 지우지 않게 한 시험에서 차례로 본다.
     @MainActor
-    func testSettings() {
+    func testSettings() async {
         defer { store([:]) }
 
         // 처음 켠 맥
@@ -50,6 +50,43 @@ final class StoredTests: XCTestCase {
         XCTAssertEqual(fans.level, .off)
         fans.isOn = true
         XCTAssertEqual(fans.level, .noisyPlace)
+
+        await fineForNow()
+    }
+
+    /// "아직 괜찮아요"를 누르면 기준이 들은 소리보다 조금 위로 올라간다.
+    @MainActor
+    private func fineForNow() async {
+        store([:])
+        var effort = 0.4
+        let fans = FanWatch(read: { [Fan(now: effort * 100, slowest: 0, fastest: 100)] }, isAway: { false }, list: { "" })
+        fans.choose(.normal)
+        XCTAssertNil(fans.raisedLimit)
+
+        // 미리 보기에서는 바뀌지 않는다.
+        await fans.tell()
+        fans.notice?.pressedOther()
+        XCTAssertNil(fans.raisedLimit)
+
+        await fans.tell(heard: 0.4)
+        fans.notice?.pressedOther()
+        XCTAssertEqual(fans.raisedLimit ?? 0, 0.45, accuracy: 0.001)
+
+        // 껐다 켜도 남고, 앱을 다시 켜도 남는다.
+        fans.isOn = false
+        XCTAssertNil(fans.raisedLimit)
+        fans.isOn = true
+        XCTAssertEqual(FanWatch(read: { [] }, isAway: { false }, list: { "" }).raisedLimit ?? 0, 0.45, accuracy: 0.001)
+
+        // 끝까지 올리면 더 올리지 못한다.
+        effort = 1
+        await fans.tell(heard: 1)
+        fans.notice?.pressedOther()
+        XCTAssertEqual(fans.raisedLimit, FanRules.highest)
+
+        fans.choose(.normal)
+        XCTAssertNil(fans.raisedLimit)
+        fans.notice?.close()
     }
 
     func testNamesStay() throws {

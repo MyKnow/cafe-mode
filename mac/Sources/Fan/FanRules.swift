@@ -31,6 +31,10 @@ struct FanRules {
     static let calmFor: TimeInterval = 30
     /// 기준 근처에서 오르내릴 때 거듭 알리지 않도록, 기준보다 이만큼 더 내려가야 조용한 것으로 본다.
     static let gap = 0.08
+    /// 괜찮다고 하면 들은 소리보다 이만큼 위로 기준을 올린다.
+    static let raiseBy = 0.05
+    /// 기준은 여기까지만 올린다. 더 올리면 켜 두고도 영영 알리지 않게 된다.
+    static let highest = 0.95
 
     private var loudSince: TimeInterval?
     private var calmSince: TimeInterval?

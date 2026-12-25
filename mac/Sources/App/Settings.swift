@@ -10,6 +10,8 @@ struct SettingsState: Equatable {
     var hasFaceFile = false
     /// 팬이나 내장 스피커가 없는 맥에서는 nil이고, 그 항목을 보여 주지 않는다.
     var fan: FanLevel?
+    /// 알림에서 괜찮다고 해서 올려 둔 기준(0~1)
+    var fanRaised: Double?
     var fanNow = ""
     var guardsSpeaker: Bool?
     var reminder = 7200.0
@@ -53,6 +55,11 @@ struct SettingsView: View {
                     Picker(selection: Binding { fan } set: { model.do(.fanLevel($0)) }) {
                         ForEach(FanLevel.allCases, id: \.self) { Text($0.title).tag($0) }
                     } label: { label("언제 알릴까요", state.fanNow) }
+                    if let raised = state.fanRaised {
+                        LabeledContent { Button("처음대로") { model.do(.resetFan) } } label: {
+                            label("올려 둔 기준", "괜찮다고 하셔서, 팬 속도가 \(Int((raised * 100).rounded()))%를 넘으면 알려요")
+                        }
+                    }
                     LabeledContent("미리 보기") { Button("알림 보기") { model.do(.tryFan) } }
                 }
             }

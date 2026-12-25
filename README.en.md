@@ -4,7 +4,7 @@
 
 ![Two white dot eyes on a black screen following a passer-by](docs/away.gif)
 
-A small app for people who work from cafes, for Mac and Windows. The app itself is in Korean for now.
+A small app for people who work from cafes, for Mac and Windows (beta). The app itself is in Korean for now.
 
 - **Away screen:** press **자리 비우기** (Away) in the panel when you get up. It covers the display and opens with your face when you return. The face on it follows whoever walks past.
 - **Earphone guard:** keeps the built-in speakers muted while you wear earphones, so nothing blares out if they disconnect.
@@ -41,7 +41,9 @@ open CafeMode.app
 
 So far it has been used on only one real Mac, an M5 Pro MacBook Pro with macOS 27.3. On macOS 15 and 26 it was tested only on virtual Macs, which have no camera, fans or battery, and it has not been tried on macOS 14 yet.
 
-### Windows
+### Windows (beta)
+
+**The Windows version is in beta. It has not been used on a real Windows laptop yet**, only on virtual machines with a fake camera and fake earphones. Please open an issue if something looks wrong.
 
 Requires Windows 11, Git and the .NET 10 SDK (`winget install Microsoft.DotNet.SDK.10`, then open a new terminal). The icon is at the right end of the taskbar, maybe behind the ^ button.
 
@@ -56,8 +58,6 @@ dotnet publish windows/Sources -c Release -o CafeMode
   <source media="(prefers-color-scheme: dark)" srcset="docs/windows-dark.png">
   <img src="docs/windows-light.png" alt="Left: the taskbar panel on Windows. Right: alerts for dropped AirPods and a two-hour-old drink">
 </picture>
-
-**It has not been used on a real Windows laptop yet**, only on virtual machines with a fake camera and fake earphones. Please open an issue if something looks wrong.
 
 More details are in [docs/details.md](docs/details.md), in Korean.
 

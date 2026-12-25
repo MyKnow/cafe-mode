@@ -4,7 +4,7 @@
 
 ![검은 화면에 뜬 하얀 점 눈이 지나가는 사람을 바라보는 모습](docs/away.gif)
 
-카페에서 노트북을 쓸 때 난감한 순간을 막아 주는 앱입니다. 맥과 윈도우에서 씁니다. [English](README.en.md)
+카페에서 노트북을 쓸 때 난감한 순간을 막아 주는 앱입니다. 맥과 윈도우(베타)에서 씁니다. [English](README.en.md)
 
 | 이런 적 있나요 | 카페 모드는 |
 |---|---|
@@ -54,7 +54,9 @@ open CafeMode.app
 
 실제로 써 본 맥은 macOS 27.3을 쓰는 M5 Pro 맥북 프로 한 대뿐입니다. macOS 15와 26에서는 카메라, 팬, 배터리가 없는 가상 맥으로만 확인했고, macOS 14에서는 아직 켜 보지 못했습니다. 팬 알림은 팬이 있는 맥에서만 나옵니다.
 
-### 윈도우
+### 윈도우 (베타)
+
+**윈도우 앱은 베타입니다. 진짜 윈도우 노트북에서는 아직 써 보지 못했습니다.** 가상 컴퓨터에서 가짜 카메라와 가짜 이어폰으로만 확인했습니다. 써 보고 이상한 점이 있으면 이슈로 알려 주세요.
 
 윈도우 11, Git, .NET 10 SDK가 필요합니다. SDK는 `winget install Microsoft.DotNet.SDK.10`으로 깔 수 있고, 깐 다음에는 터미널을 새로 열어야 합니다.
 
@@ -71,8 +73,6 @@ dotnet publish windows/Sources -c Release -o CafeMode
   <source media="(prefers-color-scheme: dark)" srcset="docs/windows-dark.png">
   <img src="docs/windows-light.png" alt="왼쪽은 윈도우의 작업 표시줄 아이콘을 누르면 열리는 패널, 오른쪽은 끊긴 에어팟과 음료 시간을 알려 주는 알림 두 개">
 </picture>
-
-**진짜 윈도우 노트북에서는 아직 써 보지 못했습니다.** 가상 컴퓨터에서 가짜 카메라와 가짜 이어폰으로만 확인했습니다. 써 보고 이상한 점이 있으면 이슈로 알려 주세요.
 
 동작 방식과 한계, 맥과 윈도우가 다른 점은 [자세히](docs/details.md)에 있습니다.
 
